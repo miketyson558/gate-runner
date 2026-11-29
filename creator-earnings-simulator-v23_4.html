@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='900' fill='%2309090b' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Creator Earnings, RPM & Brand Deal Rate Simulator (2026) v23</title>
+  <meta name="description" content="Free 2026 Creator Earnings & Sponsor Rate Calculator. Compare monthly payouts across YouTube Long-Form, Shorts, TikTok Creator Rewards, and Instagram Reels, simulate Multi-Platform Repurposing & Quit-Your-Job Runway, and share your report." />
+  <meta name="keywords" content="YouTube RPM calculator 2026, TikTok Creator Rewards calculator, Instagram Reels earnings, creator brand deal rate card, multi-platform repurposing simulator" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 Creator Earnings, Repurpose & Freedom Runway Simulator" />
+  <meta property="og:description" content="Same monthly views, wildly different payouts. Compare YouTube, TikTok, Shorts & Reels revenue side-by-side and simulate multi-platform repurposing." />
+  <meta property="og:site_name" content="Creator Earnings & Rate Simulator" />
+
+  <!-- Twitter / X Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 Creator Earnings & Brand Deal Rate Simulator" />
+  <meta name="twitter:description" content="Compare 2026 payouts across YouTube Long-Form, Shorts, TikTok & IG Reels side-by-side." />
+
+  <!-- Structured Data (JSON-LD WebApplication Schema for SEO Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Creator Earnings, RPM & Brand Deal Rate Simulator (2026) v23",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Interactive 2026 creator revenue calculator comparing ad payouts, RPM benchmarks, multi-platform repurposing stack, and quit-your-job runway across YouTube Long-Form, YouTube Shorts, TikTok Creator Rewards, and Instagram Reels.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    html{scroll-padding-top:env(safe-area-inset-top,0px)}
+    body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
+    img,canvas,svg{max-width:100%}
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range]:focus {
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 7px;
+      cursor: pointer;
+      background: #27272a;
+      border-radius: 999px;
+      border: 1px solid #3f3f46;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #09090b;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -7.5px;
+      transition: transform 0.1s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    .jp-guide {
+      display: none;
+    }
+    body.show-jp .jp-guide {
+      display: block;
+    }
+    body.show-jp .jp-guide-inline {
+      display: inline;
+    }
+    .jp-guide-inline {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200">
+<div id="v20ErrorBox" hidden role="status" aria-live="polite"
+ style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:10px 12px;border-radius:12px;background:#18181b;color:#f4f4f5;border:1px solid #3f3f46;font-size:12px;box-shadow:0 8px 30px rgba(0,0,0,.35);">
+</div>
+
+  <!-- Sticky Top Header with Prominent Share Button -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-3 py-2 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-zinc-950 font-extrabold text-sm shrink-0 shadow-lg shadow-emerald-500/20">
+          $
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+            Creator Earnings & Rate Simulator <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 ml-1">v23</span>
+          </h1>
+          <p class="text-[11px] text-zinc-400 truncate">
+            YouTube • Shorts • TikTok • IG Reels • Multi-Platform Stack
+            <span class="jp-guide-inline text-emerald-400/90 ml-1">｜マルチ展開合算・独立達成シミュレーター＆ワンタップ共有搭載</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="topShareBtn" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-zinc-950 transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/25">
+          <span>📤 Share</span>
+          <span class="jp-guide-inline font-semibold">(共有)</span>
+        </button>
+
+        <button id="rateCardBtn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1">
+          <span>💼 Rate Card</span>
+          <span class="jp-guide-inline font-normal hidden sm:inline">(案件見積)</span>
+        </button>
+
+        <a id="tipJarLink" href="#support" target="_blank" rel="noopener noreferrer"
+          class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition hidden lg:inline-flex items-center gap-1">
+          <span>☕ Tip</span>
+        </a>
+
+        <button id="guideModalBtn" type="button"
+          class="px-2 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700/80 transition hidden md:inline-flex items-center gap-1">
+          <span>Logic</span>
+        </button>
+
+        <button id="langToggleBtn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="langBtnText">EN + 日本語</span>
+        </button>
+
+        <button id="resetAllBtn" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-rose-950/50 text-zinc-300 hover:text-rose-300 border border-zinc-700/80 hover:border-rose-500/40 transition"
+          title="Reset calculator settings">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Screen Viewport Optimized Layout -->
+  <main class="max-w-6xl w-full mx-auto px-3 py-2 sm:px-6 sm:py-3 flex-1 flex flex-col gap-2">
+
+    <!-- Bilingual Info Banner -->
+    <div class="jp-guide bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-1.5 text-xs text-emerald-200/90 leading-relaxed">
+      <strong>【日本語ガイドモード ON】</strong> v23では<strong>①ワンタップ共有メニュー（📤 Share：SNSシェア・URLコピー・テキストコピー・画像カード保存・Reddit/X共有） ②新機能「Multi-Platform Repurpose Stack（1本の動画を4媒体へ同時展開した時の合算収益＆脱サラ達成率シミュレーター）」</strong>を搭載しました。
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+
+      <!-- LEFT COLUMN: PRECISION CONTROLS -->
+      <section class="lg:col-span-5 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 shadow-xl space-y-2.5">
+
+        <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-zinc-800/80">
+          <div class="grid grid-cols-2 bg-zinc-950 p-0.5 rounded-lg border border-zinc-800 text-[11px]">
+            <button type="button" id="modeTotalBtn" class="px-2 py-1 rounded-md font-semibold bg-zinc-800 text-white shadow">
+              Total Views <span class="jp-guide-inline font-normal">(総再生)</span>
+            </button>
+            <button type="button" id="modeUploadsBtn" class="px-2 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200">
+              Uploads × Avg <span class="jp-guide-inline font-normal">(本数分解)</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button type="button" data-persona="faceless" class="persona-btn px-1.5 py-1 rounded-md text-[10px] font-semibold bg-zinc-950 hover:bg-zinc-800 text-cyan-300 border border-zinc-800 transition" title="AI Faceless 500K">🤖 AI</button>
+            <button type="button" data-persona="finance" class="persona-btn px-1.5 py-1 rounded-md text-[10px] font-semibold bg-zinc-950 hover:bg-zinc-800 text-emerald-300 border border-zinc-800 transition" title="Finance Pro 250K">💰 Fin</button>
+            <button type="button" data-persona="shorts" class="persona-btn px-1.5 py-1 rounded-md text-[10px] font-semibold bg-zinc-950 hover:bg-zinc-800 text-amber-300 border border-zinc-800 transition" title="Viral Shorts 3M">⚡ Short</button>
+          </div>
+        </div>
+
+        <!-- MODE A: Monthly Total Views Slider -->
+        <div id="totalViewsPanel">
+          <div class="flex items-baseline justify-between mb-1">
+            <label for="viewsSlider" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              Monthly Views <span class="jp-guide-inline font-normal normal-case">（月間合計再生数）</span>
+            </label>
+            <div class="text-right">
+              <span id="viewsDisplay" class="text-xl font-extrabold text-emerald-400 tabular-nums">250,000</span>
+              <span class="text-[11px] text-zinc-400 ml-0.5">views/mo</span>
+            </div>
+          </div>
+
+          <input id="viewsSlider" type="range" min="0" max="1000" value="465" class="my-1" />
+
+          <div class="grid grid-cols-5 gap-1 mt-1">
+            <button type="button" data-views="10000" class="preset-btn py-0.5 rounded text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/60 transition">10K</button>
+            <button type="button" data-views="100000" class="preset-btn py-0.5 rounded text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/60 transition">100K</button>
+            <button type="button" data-views="250000" class="preset-btn py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">250K</button>
+            <button type="button" data-views="1000000" class="preset-btn py-0.5 rounded text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/60 transition">1M</button>
+            <button type="button" data-views="5000000" class="preset-btn py-0.5 rounded text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/60 transition">5M</button>
+          </div>
+        </div>
+
+        <!-- MODE B: Uploads per Month × Avg Views per Video -->
+        <div id="uploadsBreakdownPanel" class="hidden space-y-2 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-400 font-semibold">Calculated Monthly Reach:</span>
+            <span id="uploadsTotalDisplay" class="text-base font-extrabold text-emerald-400 tabular-nums">250,000 views/mo</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="flex justify-between text-[11px] mb-0.5">
+                <span class="text-zinc-400">Videos / Mo <span class="jp-guide-inline">(月間本数)</span></span>
+                <strong id="uploadsCountLabel" class="text-white tabular-nums">10</strong>
+              </div>
+              <input id="uploadsCountSlider" type="range" min="1" max="60" value="10" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-0.5">
+                <span class="text-zinc-400">Avg Views <span class="jp-guide-inline">(1本平均)</span></span>
+                <strong id="avgViewsLabel" class="text-cyan-300 tabular-nums">25K</strong>
+              </div>
+              <input id="avgViewsSlider" type="range" min="0" max="1000" value="390" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Niche & Audience/TikTok Settings -->
+        <div class="space-y-2 pt-2 border-t border-zinc-800/80">
+          <div>
+            <label for="nicheSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+              Content Niche <span class="jp-guide-inline font-normal normal-case">（ジャンル単価基準）</span>
+            </label>
+            <select id="nicheSelect" class="w-full bg-zinc-950 border border-zinc-700/90 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-100 focus:outline-none focus:border-emerald-500">
+              <option value="finance">Finance & Business (High RPM: ~$14.50)</option>
+              <option value="tech" selected>Tech, AI & Software (Med-High: ~$9.80)</option>
+              <option value="education">Education & How-To (Medium: ~$6.50)</option>
+              <option value="lifestyle">Lifestyle, Beauty & Fitness (Standard: ~$4.20)</option>
+              <option value="entertainment">Entertainment & Gaming (Volume: ~$2.60)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+                Audience <span class="jp-guide-inline font-normal normal-case">(視聴者層)</span>
+              </span>
+              <div class="grid grid-cols-2 bg-zinc-950 p-0.5 rounded-lg border border-zinc-800">
+                <button type="button" id="audUS" class="aud-btn py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white shadow">US / Tier1</button>
+                <button type="button" id="audGlobal" class="aud-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200">Global</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+                TikTok Length <span class="jp-guide-inline font-normal normal-case">(動画尺)</span>
+              </span>
+              <div class="grid grid-cols-2 bg-zinc-950 p-0.5 rounded-lg border border-zinc-800">
+                <button type="button" id="ttOver1m" class="tt-btn py-1 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">1m+ (Paid)</button>
+                <button type="button" id="ttUnder1m" class="tt-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200">&lt;1m ($0)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Deals Toggle + Custom RPM Override Toggle -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="flex items-center justify-between bg-zinc-950/80 border border-zinc-800/90 rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0 pr-1">
+                <div class="text-[11px] font-semibold text-zinc-200 truncate">Brand Deals <span class="jp-guide-inline font-normal text-zinc-400">(案件)</span></div>
+                <div class="text-[9px] text-zinc-500 truncate">Sponsor est.</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="brandDealToggle" class="sr-only peer" checked>
+                <div class="w-8 h-4 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between bg-zinc-950/80 border border-zinc-800/90 rounded-lg px-2.5 py-1.5">
+              <div class="min-w-0 pr-1">
+                <div class="text-[11px] font-semibold text-cyan-300 truncate">Custom RPM <span class="jp-guide-inline font-normal text-zinc-400">(実測調整)</span></div>
+                <div class="text-[9px] text-zinc-500 truncate">Override rates</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="customRpmToggle" class="sr-only peer">
+                <div class="w-8 h-4 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-cyan-500"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Custom RPM & Fill-Rate Fine-Tuning Panel -->
+          <div id="customRpmPanel" class="hidden bg-cyan-950/25 border border-cyan-500/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+              <span>Manual RPM & Sponsor Override <span class="jp-guide-inline font-normal">(単価・案件率手動調整)</span></span>
+              <button type="button" id="resetRpmBtn" class="underline text-zinc-400 hover:text-white">Reset</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <div>
+                <label class="block text-[10px] text-zinc-400 mb-0.5">YT Long RPM ($)</label>
+                <input id="customYtRpm" type="number" step="0.1" min="0" max="100" value="9.80"
+                  class="w-full bg-zinc-950 border border-zinc-700 rounded px-2 py-1 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 mb-0.5">TikTok RPM ($)</label>
+                <input id="customTtRpm" type="number" step="0.05" min="0" max="20" value="0.92"
+                  class="w-full bg-zinc-950 border border-zinc-700 rounded px-2 py-1 text-xs font-bold text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 mb-0.5">Sponsor CPM ($)</label>
+                <input id="customSponsorCpm" type="number" step="1" min="0" max="200" value="26"
+                  class="w-full bg-zinc-950 border border-zinc-700 rounded px-2 py-1 text-xs font-bold text-emerald-300 focus:border-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Platform Goal Reverse Calculator ($5,000/mo Target) -->
+        <div class="pt-2 border-t border-zinc-800/80 bg-zinc-950/60 rounded-xl px-2.5 py-2 space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-zinc-400 font-semibold">
+              Views needed for <strong id="goalLabelAmount" class="text-white">$5,000/mo</strong>:
+              <span id="goalLabelAmountJp" class="jp-guide-inline font-normal text-zinc-500">(月$5,000達成ライン)</span>
+            </span>
+            <span id="goalPerVideoText" class="text-[10px] font-semibold text-emerald-400"></span>
+          </div>
+          <div class="grid grid-cols-4 gap-1 text-center text-[10px] tabular-nums" id="goalGrid"></div>
+        </div>
+
+        <!-- Dedicated Social Share & Save Action Bar -->
+        <div class="pt-1.5 border-t border-zinc-800/80 space-y-1.5">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="openShareHubBtn" type="button"
+              class="py-1.5 px-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-zinc-950 transition flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
+              <span>📤 Share Menu</span>
+              <span class="jp-guide-inline font-semibold">(共有)</span>
+            </button>
+            <button id="cardModalBtn" type="button"
+              class="py-1.5 px-2.5 rounded-xl text-xs font-bold bg-zinc-950 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/40 transition flex items-center justify-center gap-1.5">
+              <span>🖼️ Share Card</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="copyLinkBtn" type="button"
+              class="py-1 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/80 transition">
+              🔗 Copy URL
+            </button>
+            <button id="shareBtn" type="button"
+              class="py-1 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700/80 transition">
+              📋 Copy Text
+            </button>
+            <button id="saveBtn" type="button"
+              class="py-1 px-2 rounded-lg text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-cyan-300 border border-zinc-700/80 transition">
+              💾 Save
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: AT-A-GLANCE VISUAL COMPARISON + NEW REPURPOSE STACK + DETAILED CARDS -->
+      <section class="lg:col-span-7 flex flex-col gap-2.5">
+
+        <!-- AT-A-GLANCE SIDE-BY-SIDE COMPARISON BAR CHART -->
+        <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3.5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-200 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                At-a-Glance Earnings Gap
+                <span class="jp-guide-inline font-normal normal-case text-zinc-400">（4プラットフォーム収益差一括比較）</span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-3 text-[10px] font-medium text-zinc-400">
+              <span class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span>
+                Ad Payout <span class="jp-guide-inline">(再生)</span>
+              </span>
+              <span class="flex items-center gap-1">
+                <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></span>
+                Brand Deals <span class="jp-guide-inline">(案件)</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="comparisonChart" class="space-y-2"></div>
+
+          <div id="gapInsight" class="mt-2 pt-2 border-t border-zinc-800/80 text-[11px] text-zinc-300 flex items-center justify-between gap-2"></div>
+        </div>
+
+        <!-- Multi-Platform Repurpose Stack & Freedom Runway -->
+        <div class="bg-gradient-to-br from-zinc-900 via-zinc-900 to-cyan-950/35 border border-cyan-500/35 rounded-2xl p-3.5 shadow-xl space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/35">
+                  NEW • REPURPOSE STACK
+                </span>
+                <h3 class="text-xs font-bold text-white">
+                  1-Video Cross-Platform Stack & Freedom Runway
+                  <span class="jp-guide-inline font-normal text-cyan-300">（同時展開合算＆独立達成度）</span>
+                </h3>
+              </div>
+              <p class="text-[10px] text-zinc-400 mt-0.5">
+                Toggle platforms where you cross-post your content to see combined monthly income & full-time freedom progress:
+              </p>
+            </div>
+            <div class="text-right tabular-nums">
+              <div class="text-[10px] text-zinc-400">Combined Stack</div>
+              <div id="stackTotalDisplay" class="text-lg font-extrabold text-cyan-300">$0/mo</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <label class="inline-flex items-center gap-1 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-lg cursor-pointer select-none">
+                <input type="checkbox" class="stack-cb accent-rose-400" data-plat="yt_long" checked>
+                <span class="text-zinc-200 font-medium">YT Long</span>
+              </label>
+              <label class="inline-flex items-center gap-1 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-lg cursor-pointer select-none">
+                <input type="checkbox" class="stack-cb accent-amber-400" data-plat="yt_shorts" checked>
+                <span class="text-zinc-200 font-medium">YT Shorts</span>
+              </label>
+              <label class="inline-flex items-center gap-1 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-lg cursor-pointer select-none">
+                <input type="checkbox" class="stack-cb accent-cyan-400" data-plat="tiktok" checked>
+                <span class="text-zinc-200 font-medium">TikTok</span>
+              </label>
+              <label class="inline-flex items-center gap-1 bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-lg cursor-pointer select-none">
+                <input type="checkbox" class="stack-cb accent-fuchsia-400" data-plat="ig_reels" checked>
+                <span class="text-zinc-200 font-medium">IG Reels</span>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-[11px] bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1">
+              <span class="text-zinc-400">Living Goal <span class="jp-guide-inline">(目標生活費)</span>: $</span>
+              <input id="freedomGoalInput" type="number" step="500" min="1000" max="50000" value="5000"
+                class="w-16 bg-transparent font-bold text-emerald-300 focus:outline-none text-right tabular-nums" />
+              <span class="text-zinc-500">/mo</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="w-full h-2.5 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800">
+              <div id="freedomProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span id="freedomStatusText" class="text-zinc-300 font-medium">Calculating runway...</span>
+              <span id="freedomPctText" class="font-extrabold text-emerald-400 tabular-nums">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2x2 Platform Detail Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="platformGrid"></div>
+
+        <!-- NICHE-AWARE CREATOR TOOLKIT / AFFILIATE MONETIZATION BAR -->
+        <div id="affiliateBanner" class="bg-gradient-to-r from-zinc-900 via-zinc-900 to-emerald-950/35 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-lg">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                PRO STACK
+              </span>
+              <span id="affTitle" class="text-xs font-bold text-white truncate">Boost Your Tech & AI RPM with vidIQ</span>
+            </div>
+            <p id="affDesc" class="text-[11px] text-zinc-400 truncate mt-0.5">
+              Find high-RPM keywords & track competitor sponsor deals.
+              <span class="jp-guide-inline text-emerald-300/80">（高単価キーワード分析・競合調査ツール）</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="affCtaLink" href="#affiliate-vidiq" target="_blank" rel="noopener noreferrer sponsored"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition shadow">
+              <span id="affCtaText">Try Free →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Saved Snapshots Drawer -->
+        <div id="savedSection" class="hidden bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              Saved Scenarios <span class="jp-guide-inline font-normal text-zinc-400">（保存した試算履歴）</span>
+            </h2>
+            <div class="flex items-center gap-2">
+              <button id="exportCsvBtn" type="button" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 underline">Download CSV</button>
+              <button id="clearSavedBtn" type="button" class="text-[11px] text-zinc-400 hover:text-rose-400">Clear</button>
+            </div>
+          </div>
+          <div id="savedList" class="space-y-1 max-h-24 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- v14 Creator Growth Planner -->
+    <section id="creatorGrowthPlanner" class="mt-1 bg-zinc-900/90 border border-cyan-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-400">Creator Growth Planner</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">今日の投稿 → 1週間 → 目標収益</h2>
+          <p class="text-[10px] text-zinc-500">現在のシミュレーション条件から、自動で現実的な投稿計画を作成します。</p>
+        </div>
+        <button id="refreshPlannerBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/20">↻ Update Plan</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
+        <article class="rounded-xl border border-emerald-500/25 bg-emerald-950/15 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-emerald-300">🔥 今日のおすすめ投稿プラン</h3>
+            <span id="todayPlanPlatform" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300">—</span>
+          </div>
+          <div id="todayPlanTitle" class="mt-2 text-sm font-extrabold text-white">—</div>
+          <div id="todayPlanHook" class="mt-1 text-[11px] leading-relaxed text-zinc-300">—</div>
+          <div class="grid grid-cols-2 gap-1.5 mt-2 text-[10px]">
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><span class="text-zinc-500">Format</span><strong id="todayPlanFormat" class="block text-cyan-300 mt-0.5">—</strong></div>
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><span class="text-zinc-500">CTA</span><strong id="todayPlanCta" class="block text-amber-300 mt-0.5">—</strong></div>
+          </div>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <span id="todayPlanTarget" class="text-[10px] text-zinc-500">—</span>
+            <button id="copyTodayPlanBtn" type="button" class="text-[10px] font-bold text-emerald-300 underline">Copy Plan</button>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-violet-500/25 bg-violet-950/15 p-3 lg:col-span-1">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-violet-300">📅 1週間の投稿カレンダー</h3>
+            <span id="weeklyUploadTarget" class="text-[9px] font-bold text-zinc-400">—</span>
+          </div>
+          <div id="weeklyCalendar" class="mt-2 space-y-1 max-h-64 overflow-y-auto pr-1"></div>
+          <button id="copyWeeklyPlanBtn" type="button" class="mt-2 w-full py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/25 text-violet-300 text-[10px] font-bold hover:bg-violet-500/20">Copy 7-Day Calendar</button>
+        </article>
+
+        <article class="rounded-xl border border-amber-500/25 bg-amber-950/15 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-amber-300">🎯 目標収益まであと</h3>
+            <span id="goalStatusBadge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300">—</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 mt-2">
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><span class="text-[9px] text-zinc-500">Monthly income</span><strong id="goalCurrentIncome" class="block text-emerald-300 text-sm mt-0.5">$0</strong></div>
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><span class="text-[9px] text-zinc-500">Goal</span><strong id="goalTargetIncome" class="block text-white text-sm mt-0.5">$0</strong></div>
+          </div>
+          <div class="mt-2 h-2 rounded-full bg-zinc-950 border border-zinc-800 overflow-hidden"><div id="goalPlannerBar" class="h-full rounded-full bg-amber-400 transition-all duration-300" style="width:0%"></div></div>
+          <div class="grid grid-cols-2 gap-1.5 mt-2 text-[10px]">
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950/70 p-2"><span class="text-zinc-500">あと再生</span><strong id="goalViewsNeeded" class="block text-amber-300 mt-0.5">—</strong></div>
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950/70 p-2"><span class="text-zinc-500">あと投稿</span><strong id="goalVideosNeeded" class="block text-amber-300 mt-0.5">—</strong></div>
+          </div>
+          <div id="goalExplanation" class="mt-2 text-[10px] leading-relaxed text-zinc-400">—</div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 pt-1 border-t border-zinc-800">
+        <article class="rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-fuchsia-300">⚡ Viral Opportunity Lab</h3>
+            <span id="viralScoreBadge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-300">Score —/100</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 mt-2">
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><div class="flex justify-between text-[9px]"><span class="text-zinc-500">Reach</span><strong id="reachScore" class="text-cyan-300">0</strong></div><div class="mt-1 h-1.5 bg-zinc-900 rounded-full overflow-hidden"><div id="reachBar" class="h-full bg-cyan-400" style="width:0%"></div></div></div>
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><div class="flex justify-between text-[9px]"><span class="text-zinc-500">Money</span><strong id="moneyScore" class="text-emerald-300">0</strong></div><div class="mt-1 h-1.5 bg-zinc-900 rounded-full overflow-hidden"><div id="moneyBar" class="h-full bg-emerald-400" style="width:0%"></div></div></div>
+            <div class="rounded-lg bg-zinc-950/80 border border-zinc-800 p-2"><div class="flex justify-between text-[9px]"><span class="text-zinc-500">Consistency</span><strong id="consistencyScore" class="text-amber-300">0</strong></div><div class="mt-1 h-1.5 bg-zinc-900 rounded-full overflow-hidden"><div id="consistencyBar" class="h-full bg-amber-400" style="width:0%"></div></div></div>
+          </div>
+          <div id="viralAdvice" class="mt-2 text-[10px] leading-relaxed text-zinc-400">—</div>
+        </article>
+
+        <article class="rounded-xl border border-pink-500/20 bg-pink-950/10 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-pink-300">💡 Content Blueprint</h3>
+            <button id="generateIdeasBtn" type="button" class="text-[10px] font-bold text-pink-300 underline">Generate</button>
+          </div>
+          <div id="ideaList" class="mt-2 space-y-1.5"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- v16 Creator Health Check -->
+    <section id="creatorHealthLab" class="mt-1 bg-zinc-900/90 border border-emerald-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-400">Creator Health Check</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">入力データの矛盾・危険ポイントを自動検査</h2>
+          <p class="text-[10px] text-zinc-500">再生数・投稿本数・平均再生数・RPM・TikTok条件・制作負荷をチェックし、計算結果の信頼性を高めます。</p>
+        </div>
+        <div class="text-right shrink-0"><div class="text-[9px] text-zinc-500">HEALTH</div><div id="healthScore" class="text-2xl font-black text-emerald-300">—</div></div>
+      </div>
+      <div id="healthChecks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2.5">
+        <div><div class="text-[10px] font-bold text-emerald-300">🛠 Recommended fix</div><div id="healthRecommendation" class="text-[11px] font-extrabold text-white mt-1">—</div></div>
+        <button id="healthAutoFixBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold hover:bg-emerald-500/25">Auto-fix average views</button>
+      </div>
+    </section>
+
+    <!-- v18 90-Day Forecast Lab -->
+    <section id="forecastLab" class="mt-1 bg-zinc-900/90 border border-violet-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-violet-400">90-Day Forecast Lab</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">今の収益を3か月先まで試算</h2>
+          <p class="text-[10px] text-zinc-500">月次成長率を仮定して、30・60・90日後の収益と目標到達を確認します。予測は保証値ではありません。</p>
+        </div>
+        <div class="text-right shrink-0"><div class="text-[9px] text-zinc-500">ASSUMED GROWTH</div><div id="forecastGrowthLabel" class="text-xl font-black text-violet-300">5%/mo</div></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-2.5">
+        <article class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
+          <div class="flex items-baseline justify-between"><span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Monthly growth</span><strong id="forecastGrowthSliderValue" class="text-lg text-violet-300">5%</strong></div>
+          <input id="forecastGrowthSlider" type="range" min="0" max="30" value="5" step="1" class="mt-3">
+          <div class="flex justify-between text-[9px] text-zinc-600 mt-1"><span>0%</span><span>30%</span></div>
+          <div class="text-[9px] text-zinc-500 mt-2">広告単価や案件単価が同じで、再生規模が同じ率で伸びる簡易モデルです。</div>
+        </article>
+        <article class="rounded-xl border border-cyan-500/20 bg-cyan-950/10 p-3"><div class="text-[10px] font-bold text-cyan-400">30 DAYS</div><strong id="forecast30" class="block text-white text-lg mt-1">—</strong><div id="forecast30Gap" class="text-[9px] text-zinc-500 mt-1">—</div></article>
+        <article class="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-3"><div class="text-[10px] font-bold text-emerald-400">60 DAYS</div><strong id="forecast60" class="block text-white text-lg mt-1">—</strong><div id="forecast60Gap" class="text-[9px] text-zinc-500 mt-1">—</div></article>
+        <article class="rounded-xl border border-fuchsia-500/20 bg-fuchsia-950/10 p-3"><div class="text-[10px] font-bold text-fuchsia-400">90 DAYS</div><strong id="forecast90" class="block text-white text-lg mt-1">—</strong><div id="forecast90Gap" class="text-[9px] text-zinc-500 mt-1">—</div></article>
+      </div>
+      <div class="rounded-xl border border-violet-500/20 bg-violet-500/5 p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div><div class="text-[10px] font-bold text-violet-300">🧭 Forecast guard</div><div id="forecastGuard" class="text-[10px] leading-relaxed text-zinc-400 mt-1">—</div></div>
+        <div id="forecastBreakEven" class="text-[10px] font-extrabold text-white">—</div>
+      </div>
+    </section>
+
+    <!-- v15 Impact Lab -->
+    <section id="impactLab" class="mt-1 bg-zinc-900/90 border border-cyan-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-400">Creator Impact Lab</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">1つだけ変えるなら、何が一番効く？</h2>
+          <p class="text-[10px] text-zinc-500">再生数・投稿本数・RPM・案件単価を同時に比べ、目標収益への影響が大きい変更を自動判定します。</p>
+        </div>
+        <span id="impactBestBadge" class="text-[9px] font-bold px-2 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300">—</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5" id="impactCards"></div>
+      <div class="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-2.5">
+        <div class="text-[10px] font-bold text-cyan-300">💡 Recommended next move</div>
+        <div id="impactRecommendation" class="text-[11px] font-extrabold text-white mt-1">—</div>
+        <div id="impactExplanation" class="text-[9px] leading-relaxed text-zinc-500 mt-1">—</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- v14 Creator Moat & Risk Radar -->
+  <section id="creatorMoatLab" class="mt-1 bg-zinc-900/90 border border-fuchsia-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-fuchsia-400">Creator Moat & Risk Radar</div>
+        <h2 class="text-sm font-extrabold text-white mt-0.5">他とは違う「収益の弱点診断」</h2>
+        <p class="text-[9px] text-zinc-500 mt-0.5">収益だけでなく、1媒体依存・案件依存・制作負荷・目標ギャップをまとめて診断します。</p>
+      </div>
+      <div class="text-right shrink-0">
+        <div class="text-[9px] text-zinc-500">MOAT SCORE</div>
+        <div id="moatScore" class="text-2xl font-black text-fuchsia-300">—</div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
+      <div class="rounded-lg border border-zinc-800 bg-zinc-950/80 p-2"><div class="text-[9px] text-zinc-500">Platform diversity</div><strong id="moatDiversity" class="block text-white text-sm mt-0.5">—</strong></div>
+      <div class="rounded-lg border border-zinc-800 bg-zinc-950/80 p-2"><div class="text-[9px] text-zinc-500">Income concentration</div><strong id="moatConcentration" class="block text-white text-sm mt-0.5">—</strong></div>
+      <div class="rounded-lg border border-zinc-800 bg-zinc-950/80 p-2"><div class="text-[9px] text-zinc-500">Workload risk</div><strong id="moatWorkload" class="block text-white text-sm mt-0.5">—</strong></div>
+      <div class="rounded-lg border border-zinc-800 bg-zinc-950/80 p-2"><div class="text-[9px] text-zinc-500">Goal gap</div><strong id="moatGoalGap" class="block text-white text-sm mt-0.5">—</strong></div>
+    </div>
+    <div class="rounded-xl border border-fuchsia-500/20 bg-fuchsia-500/5 p-2.5">
+      <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold text-fuchsia-300">⚠ Priority fix</span><span id="moatLevel" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">—</span></div>
+      <div id="moatAction" class="text-[11px] font-extrabold text-white mt-1">—</div>
+      <div id="moatReason" class="text-[9px] leading-relaxed text-zinc-500 mt-1">—</div>
+    </div>
+  </section>
+
+  <!-- v14 Creator Strategy Lab -->
+  <section id="creatorStrategyLab" class="mt-1 bg-zinc-900/90 border border-emerald-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-400">Creator Strategy Lab</div>
+        <h2 class="text-base sm:text-lg font-extrabold text-white">時間を入れるだけで「何を作るべきか」を逆算</h2>
+        <p class="text-[10px] text-zinc-500">他の収益計算機と違い、使える制作時間から月間の投稿配分・収益効率・目標までの距離を同時に比較します。</p>
+      </div>
+      <div class="flex items-center gap-1 bg-zinc-950 p-0.5 rounded-lg border border-zinc-800">
+        <button id="strategyBalancedBtn" type="button" class="strategy-mode px-2 py-1 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Balanced</button>
+        <button id="strategyRevenueBtn" type="button" class="strategy-mode px-2 py-1 rounded-md text-[10px] font-semibold text-zinc-400">Revenue</button>
+        <button id="strategyGrowthBtn" type="button" class="strategy-mode px-2 py-1 rounded-md text-[10px] font-semibold text-zinc-400">Growth</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-2.5">
+      <article class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
+        <div class="flex items-baseline justify-between"><span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Weekly creator time</span><strong id="strategyHoursLabel" class="text-lg text-emerald-300">12h</strong></div>
+        <input id="strategyHoursSlider" type="range" min="5" max="60" value="12" step="1" class="mt-3">
+        <div class="flex justify-between text-[9px] text-zinc-600 mt-1"><span>5h</span><span>60h</span></div>
+        <div class="mt-2 text-[10px] text-zinc-500">月間制作時間: <strong id="strategyMonthlyHours" class="text-zinc-300">52h</strong></div>
+      </article>
+      <article class="rounded-xl border border-cyan-500/20 bg-cyan-950/10 p-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Best income / hour</div>
+        <strong id="strategyBestPlatform" class="block text-white text-base mt-1">—</strong>
+        <div id="strategyIncomePerHour" class="text-emerald-300 font-extrabold text-lg mt-0.5">$0/h</div>
+        <div id="strategyBestNote" class="text-[9px] text-zinc-500 mt-1">Current scenario estimate</div>
+      </article>
+      <article class="rounded-xl border border-violet-500/20 bg-violet-950/10 p-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-violet-400">Recommended workload</div>
+        <div id="strategyAllocation" class="mt-1 space-y-1"></div>
+      </article>
+      <article class="rounded-xl border border-amber-500/20 bg-amber-950/10 p-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Goal clock</div>
+        <strong id="strategyProjectedIncome" class="block text-white text-base mt-1">$0/mo</strong>
+        <div id="strategyGoalHours" class="text-amber-300 font-bold mt-0.5">—</div>
+        <div id="strategyGoalNote" class="text-[9px] leading-relaxed text-zinc-500 mt-1">Planning estimate only — not a revenue guarantee.</div>
+      </article>
+    </div>
+    <div class="rounded-xl border border-zinc-800 bg-zinc-950/50 px-3 py-2 text-[10px] text-zinc-500">
+      <span class="text-emerald-300 font-bold">💡 Unique planning metric:</span> income-per-hour and workload allocation are derived from your current RPM, sponsor, audience and view assumptions. Change the hours or strategy mode to see the recommendation update instantly.
+    </div>
+  </section>
+
+  <!-- v14 Creator Reality Check -->
+  <section id="creatorRealityCheck" class="mt-1 bg-zinc-900/90 border border-rose-500/20 rounded-2xl p-3 shadow-xl space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-zinc-800">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-rose-400">Creator Reality Check</div>
+        <h2 class="text-base sm:text-lg font-extrabold text-white">📈 30日「現実ライン」レンジ予測</h2>
+        <p class="text-[10px] text-zinc-500">現在の条件を基準に、控えめ・ベース・上振れの3ケースを同時比較。予言ではなく、意思決定用のストレステストです。</p>
+      </div>
+      <button id="copyRealityBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-[10px] font-bold hover:bg-rose-500/20">Copy Reality Check</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+      <article class="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+        <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold text-zinc-300">CONSERVATIVE</span><span class="text-[9px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">-50% views</span></div>
+        <strong id="realityConservativeIncome" class="block text-xl text-zinc-100 mt-2">$0/mo</strong>
+        <div id="realityConservativeViews" class="text-[10px] text-zinc-500 mt-1">—</div>
+        <div id="realityConservativeGap" class="text-[10px] text-rose-300 mt-1">—</div>
+      </article>
+      <article class="rounded-xl border border-emerald-500/30 bg-emerald-950/10 p-3 ring-1 ring-emerald-500/10">
+        <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold text-emerald-300">BASE</span><span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300">Current plan</span></div>
+        <strong id="realityBaseIncome" class="block text-xl text-white mt-2">$0/mo</strong>
+        <div id="realityBaseViews" class="text-[10px] text-zinc-500 mt-1">—</div>
+        <div id="realityBaseGap" class="text-[10px] text-amber-300 mt-1">—</div>
+      </article>
+      <article class="rounded-xl border border-cyan-500/25 bg-cyan-950/10 p-3">
+        <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold text-cyan-300">UPSIDE TEST</span><span class="text-[9px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300">2× views</span></div>
+        <strong id="realityUpsideIncome" class="block text-xl text-cyan-300 mt-2">$0/mo</strong>
+        <div id="realityUpsideViews" class="text-[10px] text-zinc-500 mt-1">—</div>
+        <div id="realityUpsideGap" class="text-[10px] text-emerald-300 mt-1">—</div>
+      </article>
+    </div>
+    <div id="realityInsight" class="rounded-xl border border-rose-500/15 bg-rose-500/5 px-3 py-2 text-[10px] leading-relaxed text-zinc-400">—</div>
+  </section>
+
+  <!-- Compact SEO & Creator Footer -->
+  <footer class="border-t border-zinc-900 bg-zinc-950/80 px-3 py-2 text-[10px] text-zinc-500">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>2026 Creator Earnings, RPM & Brand Deal Rate Simulator v23 • Client-Side Privacy First</span>
+      <div class="flex items-center gap-3">
+        <span>*Estimates reflect 2026 US/Global RPM benchmarks & ~72% net take-home after tax/expense reserve.</span>
+        <a id="footerTipLink" href="#support" target="_blank" rel="noopener noreferrer" class="text-amber-400/90 hover:text-amber-300 font-semibold">
+          ☕ Support Tool
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- All-in-One Social Share Hub Modal -->
+  <div id="shareHubModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+            <span>📤 Share Your 2026 Earnings Report</span>
+          </h3>
+          <p class="text-[11px] text-zinc-400">
+            Share your exact scenario link, summary text, or PNG card
+            <span class="jp-guide-inline block text-emerald-300/90">試算結果・設定リンク・画像をSNSへワンタップ共有</span>
+          </p>
+        </div>
+        <button id="closeShareHubBtn" type="button" class="text-zinc-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+
+      <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs space-y-1">
+        <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Ready to Share Summary</div>
+        <pre id="shareHubPreviewText" class="text-[11px] text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button id="hubNativeShareBtn" type="button"
+          class="col-span-2 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-zinc-950 transition flex items-center justify-center gap-1.5 shadow-lg">
+          <span>📲 Quick Device Share (AirDrop / LINE / Messages)</span>
+        </button>
+
+        <button id="hubPostXBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-bold bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-700 transition flex items-center justify-center gap-1.5">
+          <span>𝕏 Share on X</span>
+        </button>
+
+        <button id="hubRedditBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-bold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/35 transition flex items-center justify-center gap-1.5">
+          <span>👽 Post to Reddit</span>
+        </button>
+
+        <button id="hubCopyUrlBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition">
+          🔗 Copy Scenario URL
+        </button>
+
+        <button id="hubCopyTextBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition">
+          📋 Copy Summary Text
+        </button>
+
+        <button id="hubOpenPngBtn" type="button"
+          class="col-span-2 py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition">
+          🖼️ Generate & Download 1080×1080 PNG Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRAND DEAL RATE CARD & NEGOTIATION PITCH MODAL -->
+  <div id="rateCardModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl space-y-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+            <span>💼 Sponsor Rate Card & Pitch Generator</span>
+          </h3>
+          <p class="text-[11px] text-zinc-400">
+            Recommended quotes per sponsored post based on <strong id="rcViewsSummary" class="text-emerald-400">25K avg views/video</strong>
+            <span class="jp-guide-inline block text-emerald-300/90">企業からPR案件が来た際の適正見積もり額＆英語交渉メール</span>
+          </p>
+        </div>
+        <button id="closeRateCardBtn" type="button" class="text-zinc-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs" id="rateTiersGrid"></div>
+
+      <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+            Ready-to-Send Rate Quote Email (EN)
+            <span class="jp-guide-inline font-normal text-zinc-400">（コピペで使える英語見積もり返信文）</span>
+          </span>
+          <button id="copyPitchBtn" type="button"
+            class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
+            Copy Pitch
+          </button>
+        </div>
+        <pre id="pitchTemplateText" class="text-[11px] text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed bg-zinc-900/70 p-2.5 rounded-lg border border-zinc-800/80"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIRAL SHARE CARD PREVIEW & DOWNLOAD MODAL -->
+  <div id="shareCardModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-md w-full p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">
+          Viral Social Share Card
+          <span class="jp-guide-inline text-xs font-normal text-zinc-400">（SNS投稿用画像カード）</span>
+        </h3>
+        <button id="closeCardModalBtn" type="button" class="text-zinc-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-zinc-700 bg-zinc-950 flex justify-center">
+        <canvas id="shareCanvas" width="1080" height="1080" class="w-full max-w-[300px] h-auto block"></canvas>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="downloadPngBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">
+          ⬇ Download PNG
+        </button>
+        <button id="nativeShareImgBtn" type="button"
+          class="py-2 px-3 rounded-xl text-xs font-bold bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-600 transition">
+          📤 Share Image
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Methodology / Explanation Modal -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <h3 class="text-sm font-bold text-white">
+          2026 Calculation Logic & RPM Benchmarks
+          <span class="jp-guide-inline text-xs font-normal text-emerald-400 block">計算ロジック・単価基準の解説</span>
+        </h3>
+        <button id="closeGuideModalBtn" type="button" class="text-zinc-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+      <div class="text-xs text-zinc-300 space-y-2 leading-relaxed">
+        <p><strong class="text-rose-400">• YouTube Long-Form:</strong> Niche RPM ($2.60–$14.50/1K) × Audience Tier + Sponsorship integrations (~65% sponsored video fill-rate).</p>
+        <p><strong class="text-fuchsia-400">• Instagram Reels:</strong> $0 direct view payout; monetized via Sponsored Reels & affiliate conversions.</p>
+        <p><strong class="text-cyan-400">• TikTok Creator Rewards:</strong> Applies only to 1m+ videos on qualified views (~52% of total views).</p>
+        <p><strong class="text-amber-400">• YouTube Shorts:</strong> High reach volume with $0.08–$0.24 RPM plus short-form brand shoutouts.</p>
+        <p><strong class="text-cyan-300">• Multi-Platform Repurpose Stack:</strong> Sums monthly payouts across whichever platforms you actively cross-post to and compares against your monthly living expense goal.</p>
+        <p><strong class="text-emerald-400">• Creator Strategy Lab:</strong> Converts your weekly production time into a planning estimate for income-per-hour, recommended workload mix, and approximate weekly hours needed to close the goal gap. It is a planning model, not a guarantee.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-zinc-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-zinc-600 shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Copied to clipboard!</span>
+  </div>
+
+  <script>
+  (function () {
+    window.__v23SanitizeState = function (s) {
+      if (!s || typeof s !== 'object') return;
+      const finite = (v, fallback) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+      s.views = Math.max(10000, Math.min(10000000, Math.round(finite(s.views, 250000))));
+      s.uploadsPerMonth = Math.max(1, Math.min(100, Math.round(finite(s.uploadsPerMonth, 10))));
+      s.avgViewsPerVideo = Math.max(1000, Math.min(1000000, Math.round(finite(s.avgViewsPerVideo, Math.max(1000, s.views / s.uploadsPerMonth)))));
+      s.freedomGoal = Math.max(1000, Math.min(50000, finite(s.freedomGoal, 5000)));
+      s.strategyHoursPerWeek = Math.max(5, Math.min(60, Math.round(finite(s.strategyHoursPerWeek, 12))));
+      s.forecastGrowth = Math.max(0, Math.min(30, Math.round(finite(s.forecastGrowth, 5))));
+      s.customYtRpm = Math.max(0, Math.min(100, finite(s.customYtRpm, 9.8)));
+      s.customTtRpm = Math.max(0, Math.min(20, finite(s.customTtRpm, 0.92)));
+      s.customSponsorCpm = Math.max(0, Math.min(200, finite(s.customSponsorCpm, 26)));
+      if (!['total','uploads'].includes(s.inputMode)) s.inputMode = 'total';
+      if (!['us','global'].includes(s.audience)) s.audience = 'us';
+      if (!['balanced','revenue','growth'].includes(s.strategyMode)) s.strategyMode = 'balanced';
+      s.ttOver1m = !!s.ttOver1m;
+      s.includeBrand = !!s.includeBrand;
+      s.customRpmActive = !!s.customRpmActive;
+      s.showJp = !!s.showJp;
+      const defaults = {yt_long:true, yt_shorts:true, tiktok:true, ig_reels:true};
+      s.stackSelected = Object.assign({}, defaults, (s.stackSelected && typeof s.stackSelected === 'object') ? s.stackSelected : {});
+      Object.keys(defaults).forEach(k => s.stackSelected[k] = !!s.stackSelected[k]);
+    };
+  })();
+  </script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // Single button double-tap guard for high-impact actions.
+    document.addEventListener("click", function (event) {
+      const button = event.target && event.target.closest
+        ? event.target.closest("button,[role='button']")
+        : null;
+      if (!button || button.disabled) return;
+      if (button.dataset.v20NoGuard === "1") return;
+      const label = (button.innerText || button.textContent || button.getAttribute("aria-label") || "").trim().toLowerCase();
+      if (!/(save|export|download|calculate|generate|share|copy|reset|scenario|plan|forecast|simulate|create)/.test(label)) return;
+      if (button.dataset.v22Busy === "1") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      button.dataset.v22Busy = "1";
+      button.setAttribute("aria-busy", "true");
+      setTimeout(function () {
+        button.dataset.v22Busy = "0";
+        button.removeAttribute("aria-busy");
+      }, 600);
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+        const type = (e.target.getAttribute("type") || "").toLowerCase();
+        if (type !== "text" && type !== "search") {
+          e.preventDefault();
+          e.target.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+    }, true);
+
+    document.addEventListener("submit", function (event) {
+      if (event.target && event.target.tagName === "FORM") event.preventDefault();
+    }, true);
+
+    document.addEventListener("touchstart", function (e) {
+      const el = e.target && e.target.closest ? e.target.closest("button,input,select,textarea") : null;
+      if (el) el.style.touchAction = "manipulation";
+    }, { passive: true });
+
+    if (!navigator.clipboard) {
+      navigator.clipboard = {
+        writeText: function (text) {
+          return new Promise(function (resolve, reject) {
+            try {
+              const area = document.createElement("textarea");
+              area.value = String(text);
+              area.setAttribute("readonly", "");
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              const ok = document.execCommand("copy");
+              document.body.removeChild(area);
+              ok ? resolve() : reject(new Error("copy failed"));
+            } catch (err) { reject(err); }
+          });
+        }
+      };
+    }
+
+    window.addEventListener("error", function (e) {
+      if (e && typeof e.message === "string" && e.message.includes("ResizeObserver loop")) return;
+      console.error("App error:", e.error || e.message);
+      try {
+        const box = document.getElementById("v20ErrorBox");
+        if (box) {
+          box.hidden = false;
+          box.textContent = "A temporary UI error was detected. Your saved settings are protected.";
+        }
+      } catch (_) {}
+    });
+
+    window.addEventListener("unhandledrejection", function () {
+      try {
+        const box = document.getElementById("v20ErrorBox");
+        if (box) {
+          box.hidden = false;
+          box.textContent = "A temporary operation failed. Your saved settings are protected.";
+        }
+      } catch (_) {}
+    });
+  })();
+  </script>
+
+  <script>
+    const AFFILIATE_CONFIG = {
+      tipJarUrl: 'https://buymeacoffee.com/',
+      byNiche: {
+        finance: {
+          title: 'Track Creator Taxes & Brand Invoices with QuickBooks',
+          desc: 'Auto-track 1099 sponsor income & write off gear/software expenses.',
+          cta: 'Save 50% →',
+          url: 'https://quickbooks.intuit.com/'
+        },
+        tech: {
+          title: 'Boost Your Tech & AI RPM with vidIQ Pro',
+          desc: 'Discover high-CPM keywords & spy on top-earning channels.',
+          cta: 'Try Free →',
+          url: 'https://vidiq.com/'
+        },
+        education: {
+          title: 'Sell Digital Courses & Templates via Gumroad / Kajabi',
+          desc: 'Turn educational views into high-margin digital product sales.',
+          cta: 'Start Free →',
+          url: 'https://gumroad.com/'
+        },
+        lifestyle: {
+          title: 'Monetize Links & LTK / Amazon Storefronts',
+          desc: 'Earn 5%–15% affiliate commissions on every Reel & Short.',
+          cta: 'Explore →',
+          url: 'https://affiliate-program.amazon.com/'
+        },
+        entertainment: {
+          title: 'Scale Viral Shorts & TikToks 5x Faster with OpusClip',
+          desc: 'Auto-repurpose long videos into high-retention vertical clips.',
+          cta: 'Try AI Clip →',
+          url: 'https://www.opus.pro/'
+        }
+      }
+    };
+
+    const NICHE_DATA = {
+      finance: { label: 'Finance & Business', ytLongRpm: 14.50, ytShortRpm: 0.24, ttRpm: 1.15, sponsorCpm: 32 },
+      tech: { label: 'Tech, AI & Software', ytLongRpm: 9.80, ytShortRpm: 0.19, ttRpm: 0.92, sponsorCpm: 26 },
+      education: { label: 'Education & How-To', ytLongRpm: 6.50, ytShortRpm: 0.15, ttRpm: 0.78, sponsorCpm: 21 },
+      lifestyle: { label: 'Lifestyle, Beauty & Fitness', ytLongRpm: 4.20, ytShortRpm: 0.12, ttRpm: 0.65, sponsorCpm: 19 },
+      entertainment: { label: 'Entertainment & Gaming', ytLongRpm: 2.60, ytShortRpm: 0.08, ttRpm: 0.48, sponsorCpm: 14 }
+    };
+
+    const PERSONA_PRESETS = {
+      faceless: { views: 500000, uploads: 12, niche: 'tech', audience: 'us', ttOver1m: true, includeBrand: false, label: 'AI Faceless Channel' },
+      finance: { views: 250000, uploads: 8, niche: 'finance', audience: 'us', ttOver1m: true, includeBrand: true, label: 'Finance Pro Creator' },
+      shorts: { views: 3000000, uploads: 30, niche: 'entertainment', audience: 'us', ttOver1m: false, includeBrand: true, label: 'Viral Shorts Creator' }
+    };
+
+    const MIN_VIEWS = 10000;
+    const MAX_VIEWS = 10000000;
+
+    let ideaSeed = 0;
+
+    const state = {
+      inputMode: 'total',
+      views: 250000,
+      uploadsPerMonth: 10,
+      avgViewsPerVideo: 25000,
+      niche: 'tech',
+      audience: 'us',
+      ttOver1m: true,
+      includeBrand: true,
+      customRpmActive: false,
+      customYtRpm: 9.80,
+      customTtRpm: 0.92,
+      customSponsorCpm: 26,
+      stackSelected: { yt_long: true, yt_shorts: true, tiktok: true, ig_reels: true },
+      freedomGoal: 5000,
+      strategyHoursPerWeek: 12,
+      strategyMode: 'balanced',
+      forecastGrowth: 5,
+      showJp: false,
+      savedScenarios: []
+    };
+
+    document.getElementById('tipJarLink').href = AFFILIATE_CONFIG.tipJarUrl;
+    document.getElementById('footerTipLink').href = AFFILIATE_CONFIG.tipJarUrl;
+
+    function applyBenchmarkDefaultsToInputs(updateStateValues = true) {
+      const n = NICHE_DATA[state.niche] || NICHE_DATA.tech;
+      const audMult = state.audience === 'us' ? 1.0 : 0.42;
+      const ytVal = Number((n.ytLongRpm * audMult).toFixed(2));
+      const ttVal = Number((n.ttRpm * audMult).toFixed(2));
+      const spVal = Math.round(n.sponsorCpm * audMult);
+      if (updateStateValues) {
+        state.customYtRpm = ytVal;
+        state.customTtRpm = ttVal;
+        state.customSponsorCpm = spVal;
+      }
+      document.getElementById('customYtRpm').value = updateStateValues ? state.customYtRpm : ytVal;
+      document.getElementById('customTtRpm').value = updateStateValues ? state.customTtRpm : ttVal;
+      document.getElementById('customSponsorCpm').value = updateStateValues ? state.customSponsorCpm : spVal;
+    }
+
+    function loadFromUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const num = (key, fallback) => {
+          const value = Number(params.get(key));
+          return Number.isFinite(value) ? value : fallback;
+        };
+        if (params.has('mode') && (params.get('mode') === 'total' || params.get('mode') === 'uploads')) state.inputMode = params.get('mode');
+        if (params.has('jp')) state.showJp = params.get('jp') === '1';
+        if (params.has('v')) {
+          const v = num('v', state.views);
+          if (v >= MIN_VIEWS && v <= MAX_VIEWS) state.views = Math.round(v);
+        }
+        if (params.has('u')) {
+          const u = Math.round(num('u', state.uploadsPerMonth));
+          if (u >= 1 && u <= 100) state.uploadsPerMonth = u;
+        }
+        if (params.has('avg')) {
+          const avg = Math.round(num('avg', state.avgViewsPerVideo));
+          if (avg >= 1000 && avg <= 1000000) state.avgViewsPerVideo = avg;
+        } else if (params.has('v') || params.has('u')) {
+          state.avgViewsPerVideo = Math.max(1000, Math.round(state.views / state.uploadsPerMonth));
+        }
+        if (params.has('n') && NICHE_DATA[params.get('n')]) state.niche = params.get('n');
+        if (params.has('a') && (params.get('a') === 'us' || params.get('a') === 'global')) state.audience = params.get('a');
+        if (params.has('tt')) state.ttOver1m = params.get('tt') === '1';
+        if (params.has('bd')) state.includeBrand = params.get('bd') === '1';
+        if (params.has('cr')) state.customRpmActive = params.get('cr') === '1';
+        if (params.has('yr')) state.customYtRpm = Math.max(0, Math.min(100, num('yr', state.customYtRpm)));
+        if (params.has('tr')) state.customTtRpm = Math.max(0, Math.min(20, num('tr', state.customTtRpm)));
+        if (params.has('sc')) state.customSponsorCpm = Math.max(0, Math.min(200, num('sc', state.customSponsorCpm)));
+        if (params.has('goal')) state.freedomGoal = Math.max(1000, Math.min(50000, num('goal', state.freedomGoal)));
+        if (params.has('stack')) {
+          const rawStack = params.get('stack');
+          const selected = rawStack === 'none' ? [] : rawStack.split(',').filter(Boolean);
+          Object.keys(state.stackSelected).forEach(id => {
+            state.stackSelected[id] = selected.includes(id);
+          });
+        }
+        if (params.has('hours')) state.strategyHoursPerWeek = Math.max(5, Math.min(60, Math.round(num('hours', state.strategyHoursPerWeek))));
+        if (params.has('strategy') && ['balanced','revenue','growth'].includes(params.get('strategy'))) state.strategyMode = params.get('strategy');
+        if (params.has('growth')) state.forecastGrowth = Math.max(0, Math.min(30, Math.round(num('growth', state.forecastGrowth))));
+      } catch (e) {
+        console.warn('Could not load scenario URL:', e);
+      }
+    }
+
+    function persistScenarioState() {
+      try {
+        localStorage.setItem('creator_sim_state_v23', JSON.stringify({
+          inputMode: state.inputMode,
+          views: state.views,
+          uploadsPerMonth: state.uploadsPerMonth,
+          avgViewsPerVideo: state.avgViewsPerVideo,
+          niche: state.niche,
+          audience: state.audience,
+          ttOver1m: state.ttOver1m,
+          includeBrand: state.includeBrand,
+          customRpmActive: state.customRpmActive,
+          customYtRpm: state.customYtRpm,
+          customTtRpm: state.customTtRpm,
+          customSponsorCpm: state.customSponsorCpm,
+          stackSelected: state.stackSelected,
+          freedomGoal: state.freedomGoal,
+          strategyHoursPerWeek: state.strategyHoursPerWeek,
+          strategyMode: state.strategyMode,
+          forecastGrowth: state.forecastGrowth,
+          showJp: !!state.showJp
+        }));
+      } catch (e) {}
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem('creator_sim_state_v23') || localStorage.getItem('creator_sim_state_v22') || localStorage.getItem('creator_sim_state_v21') || localStorage.getItem('creator_sim_state_v20') || localStorage.getItem('creator_sim_state_v18') || localStorage.getItem('creator_sim_state_v15');
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== 'object') return;
+        const allowed = ['inputMode','views','uploadsPerMonth','avgViewsPerVideo','niche','audience','ttOver1m','includeBrand','customRpmActive','customYtRpm','customTtRpm','customSponsorCpm','stackSelected','freedomGoal','strategyHoursPerWeek','strategyMode','forecastGrowth','showJp'];
+        allowed.forEach(k => { if (saved[k] !== undefined) state[k] = saved[k]; });
+        if (window.__v23SanitizeState) window.__v23SanitizeState(state);
+        if (!NICHE_DATA[state.niche]) state.niche = 'tech';
+      } catch (e) { console.warn('Could not load saved state:', e); }
+    }
+
+    try {
+      const raw = localStorage.getItem('creator_sim_saved_v23') || localStorage.getItem('creator_sim_saved_v22') || localStorage.getItem('creator_sim_saved_v21') || localStorage.getItem('creator_sim_saved_v20') || localStorage.getItem('creator_sim_saved_v18') || localStorage.getItem('creator_sim_saved_v15');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state.savedScenarios = Array.isArray(parsed) ? parsed.filter(x => x && typeof x === 'object').slice(0, 10) : [];
+      }
+    } catch (e) { state.savedScenarios = []; }
+
+    loadPersistedState();
+    loadFromUrlParams();
+    if (window.__v23SanitizeState) window.__v23SanitizeState(state);
+    document.body.classList.toggle('show-jp', state.showJp);
+    document.getElementById('langBtnText').textContent = state.showJp ? 'EN Only' : 'EN + 日本語';
+    if (!state.customRpmActive) {
+      applyBenchmarkDefaultsToInputs(true);
+    } else {
+      document.getElementById('customYtRpm').value = state.customYtRpm;
+      document.getElementById('customTtRpm').value = state.customTtRpm;
+      document.getElementById('customSponsorCpm').value = state.customSponsorCpm;
+    }
+
+    window.addEventListener("beforeunload", function () {
+      try { persistScenarioState(); } catch (e) {}
+    });
+
+    function sliderToLog(val, minV, maxV) {
+      const minLog = Math.log(minV);
+      const maxLog = Math.log(maxV);
+      const scale = (maxLog - minLog) / 1000;
+      const raw = Math.exp(minLog + scale * val);
+      if (raw < 10000) return Math.round(raw / 500) * 500;
+      if (raw < 50000) return Math.round(raw / 1000) * 1000;
+      if (raw < 500000) return Math.round(raw / 5000) * 5000;
+      return Math.round(raw / 25000) * 25000;
+    }
+
+    function logToSlider(val, minV, maxV) {
+      const clamped = Math.max(minV, Math.min(maxV, val));
+      const minLog = Math.log(minV);
+      const maxLog = Math.log(maxV);
+      return Math.round(((Math.log(clamped) - minLog) / (maxLog - minLog)) * 1000);
+    }
+
+    function formatNumber(num) {
+      return Math.round(num).toLocaleString('en-US');
+    }
+
+    function formatCompact(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1) + 'M';
+      if (num >= 1000) return Math.round(num / 1000) + 'K';
+      return num.toString();
+    }
+
+    function formatCurrency(amount) {
+      if (amount >= 1000) return '$' + Math.round(amount).toLocaleString('en-US');
+      return '$' + amount.toFixed(amount > 0 && amount < 10 ? 2 : 0);
+    }
+
+    function calculateMetrics() {
+      const nicheObj = NICHE_DATA[state.niche];
+      const audMult = state.audience === 'us' ? 1.0 : 0.42;
+      const viewsK = state.views / 1000;
+
+      const ytLongRpm = state.customRpmActive ? Math.max(0, state.customYtRpm) : (nicheObj.ytLongRpm * audMult);
+      const ttEffRpm = state.ttOver1m
+        ? (state.customRpmActive ? Math.max(0, state.customTtRpm) : (nicheObj.ttRpm * audMult))
+        : 0;
+      const ytShortRpm = nicheObj.ytShortRpm * audMult;
+      const baseSponsorCpm = state.customRpmActive ? Math.max(0, state.customSponsorCpm) : (nicheObj.sponsorCpm * audMult);
+
+      const ytLongAd = viewsK * ytLongRpm;
+      const ytShortAd = viewsK * ytShortRpm;
+      const qualifiedRatio = 0.52;
+      const ttAd = state.ttOver1m ? (viewsK * qualifiedRatio * ttEffRpm) : 0;
+      const igAd = 0;
+
+      const ytLongBrand = state.includeBrand ? (viewsK * baseSponsorCpm * 0.65) : 0;
+      const igBrand = state.includeBrand ? (viewsK * baseSponsorCpm * 0.28) : 0;
+      const ttBrand = state.includeBrand ? (viewsK * baseSponsorCpm * 0.20) : 0;
+      const ytShortBrand = state.includeBrand ? (viewsK * baseSponsorCpm * 0.11) : 0;
+
+      const platforms = [
+        {
+          id: 'yt_long',
+          shortName: 'YT Long',
+          name: 'YouTube Long-Form',
+          jpName: 'YouTube 通常動画',
+          badge: state.customRpmActive ? 'Custom RPM' : 'Highest Ad RPM',
+          badgeColor: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          accent: 'text-rose-400',
+          hex: '#fb7185',
+          dotColor: 'bg-rose-500',
+          adRev: ytLongAd,
+          brandRev: ytLongBrand,
+          total: ytLongAd + ytLongBrand,
+          effPerK: (ytLongAd + ytLongBrand) / Math.max(viewsK, 0.001),
+          note: `RPM: $${ytLongRpm.toFixed(2)} • Sponsor CPM: $${baseSponsorCpm.toFixed(0)}`
+        },
+        {
+          id: 'ig_reels',
+          shortName: 'IG Reels',
+          name: 'Instagram Reels',
+          jpName: 'Instagram リール',
+          badge: 'Brand Deal Driven',
+          badgeColor: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+          accent: 'text-fuchsia-400',
+          hex: '#e879f9',
+          dotColor: 'bg-fuchsia-500',
+          adRev: igAd,
+          brandRev: igBrand,
+          total: igAd + igBrand,
+          effPerK: (igAd + igBrand) / Math.max(viewsK, 0.001),
+          note: '$0 direct view payout • Sponsor focus'
+        },
+        {
+          id: 'tiktok',
+          shortName: 'TikTok',
+          name: 'TikTok Rewards',
+          jpName: 'TikTok クリエイター報酬',
+          badge: state.ttOver1m ? '1m+ Qualified (~52%)' : '<1m ($0 Ad)',
+          badgeColor: state.ttOver1m ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' : 'bg-zinc-800 text-zinc-400 border-zinc-700',
+          accent: 'text-cyan-400',
+          hex: '#22d3ee',
+          dotColor: 'bg-cyan-400',
+          adRev: ttAd,
+          brandRev: ttBrand,
+          total: ttAd + ttBrand,
+          effPerK: (ttAd + ttBrand) / Math.max(viewsK, 0.001),
+          note: state.ttOver1m ? `RPM: $${ttEffRpm.toFixed(2)} on qualified views` : 'Switch to 1m+ for Creator Rewards'
+        },
+        {
+          id: 'yt_shorts',
+          shortName: 'YT Shorts',
+          name: 'YouTube Shorts',
+          jpName: 'YouTube ショート',
+          badge: 'Volume Reach',
+          badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          accent: 'text-amber-400',
+          hex: '#fbbf24',
+          dotColor: 'bg-amber-400',
+          adRev: ytShortAd,
+          brandRev: ytShortBrand,
+          total: ytShortAd + ytShortBrand,
+          effPerK: (ytShortAd + ytShortBrand) / Math.max(viewsK, 0.001),
+          note: `Est. RPM: $${ytShortRpm.toFixed(2)} / 1K views`
+        }
+      ];
+
+      const ranked = [...platforms].sort((a, b) => b.total - a.total);
+      return { platforms, ranked, baseSponsorCpm };
+    }
+
+    function updateAffiliateBanner() {
+      const item = AFFILIATE_CONFIG.byNiche[state.niche] || AFFILIATE_CONFIG.byNiche.tech;
+      document.getElementById('affTitle').textContent = item.title;
+      document.getElementById('affDesc').firstChild.textContent = item.desc + ' ';
+      document.getElementById('affCtaText').textContent = item.cta;
+      document.getElementById('affCtaLink').href = item.url;
+    }
+
+    function syncControlUI() {
+      const modeTotalBtn = document.getElementById('modeTotalBtn');
+      const modeUploadsBtn = document.getElementById('modeUploadsBtn');
+      const totalPanel = document.getElementById('totalViewsPanel');
+      const uploadsPanel = document.getElementById('uploadsBreakdownPanel');
+
+      if (state.inputMode === 'total') {
+        modeTotalBtn.className = 'px-2 py-1 rounded-md font-semibold bg-zinc-800 text-white shadow';
+        modeUploadsBtn.className = 'px-2 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200';
+        totalPanel.classList.remove('hidden');
+        uploadsPanel.classList.add('hidden');
+      } else {
+        modeUploadsBtn.className = 'px-2 py-1 rounded-md font-semibold bg-zinc-800 text-white shadow';
+        modeTotalBtn.className = 'px-2 py-1 rounded-md font-medium text-zinc-400 hover:text-zinc-200';
+        uploadsPanel.classList.remove('hidden');
+        totalPanel.classList.add('hidden');
+      }
+
+      document.getElementById('viewsSlider').value = logToSlider(state.views, MIN_VIEWS, MAX_VIEWS);
+      document.getElementById('uploadsCountSlider').value = state.uploadsPerMonth;
+      document.getElementById('uploadsCountLabel').textContent = `${state.uploadsPerMonth} vids`;
+      document.getElementById('avgViewsSlider').value = logToSlider(state.avgViewsPerVideo, 1000, 1000000);
+      document.getElementById('avgViewsLabel').textContent = formatCompact(state.avgViewsPerVideo);
+      document.getElementById('uploadsTotalDisplay').textContent = `${formatNumber(state.views)} views/mo`;
+
+      document.getElementById('nicheSelect').value = state.niche;
+      document.getElementById('brandDealToggle').checked = state.includeBrand;
+      document.getElementById('customRpmToggle').checked = state.customRpmActive;
+
+      const customPanel = document.getElementById('customRpmPanel');
+      if (state.customRpmActive) {
+        customPanel.classList.remove('hidden');
+      } else {
+        customPanel.classList.add('hidden');
+      }
+
+      const audUS = document.getElementById('audUS');
+      const audGlobal = document.getElementById('audGlobal');
+      if (state.audience === 'us') {
+        audUS.className = 'aud-btn py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white shadow';
+        audGlobal.className = 'aud-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200';
+      } else {
+        audGlobal.className = 'aud-btn py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white shadow';
+        audUS.className = 'aud-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200';
+      }
+
+      const ttOver1m = document.getElementById('ttOver1m');
+      const ttUnder1m = document.getElementById('ttUnder1m');
+      if (state.ttOver1m) {
+        ttOver1m.className = 'tt-btn py-1 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        ttUnder1m.className = 'tt-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200';
+      } else {
+        ttUnder1m.className = 'tt-btn py-1 rounded-md text-[11px] font-semibold bg-zinc-800 text-white shadow';
+        ttOver1m.className = 'tt-btn py-1 rounded-md text-[11px] font-medium text-zinc-400 hover:text-zinc-200';
+      }
+
+      document.querySelectorAll('.stack-cb').forEach(cb => {
+        const plat = cb.dataset.plat;
+        if (plat && Object.prototype.hasOwnProperty.call(state.stackSelected, plat)) {
+          cb.checked = !!state.stackSelected[plat];
+        }
+      });
+    }
+
+    const PLANNER_LIBRARY = {
+      finance: {
+        hooks: ['「この数字、知らないと損です」', '「月$100を変えるだけで、1年後はどうなる？」', '「初心者が最初に見るべき3つの数字」'],
+        titles: ['数字で見るお金の変化', '1分マネーケーススタディ', '初心者向けチェックリスト']
+      },
+      tech: {
+        hooks: ['「このAI機能、まだ使ってない？」', '「無料と有料、結局どっちが得？」', '「知らないと時間を損する設定」'],
+        titles: ['AI時短デモ', 'ツール比較テスト', '知られざる便利機能']
+      },
+      education: {
+        hooks: ['「これ、実はこういう意味です」', '「9割が間違えるポイントを60秒で」', '「試験前にここだけ覚えて」'],
+        titles: ['60秒ミニ授業', 'よくある間違い解説', '暗記ポイント3選']
+      },
+      lifestyle: {
+        hooks: ['「今日から試せる、意外な方法」', '「7日間やったらこうなった」', '「同じ結果でもっとラクに」'],
+        titles: ['7日間チャレンジ', '3ステップ習慣', '賢い節約・時短ワザ']
+      },
+      entertainment: {
+        hooks: ['「10秒で当てられる？」', '「5つを本気でランキングしてみた」', '「この結果は予想外でした…」'],
+        titles: ['10秒チャレンジ', 'ランキング対決', 'リアクション検証']
+      }
+    };
+
+    function getPlannerMetrics() {
+      const { platforms, ranked } = calculateMetrics();
+      const selected = platforms.filter(p => state.stackSelected[p.id]);
+      const active = selected.length ? selected : ranked.slice(0, 1);
+      const monthlyIncome = active.reduce((sum, p) => sum + p.total, 0);
+      const monthlySponsor = active.reduce((sum, p) => sum + p.brandRev, 0);
+      const goal = Math.max(1000, Math.min(50000, Number(state.freedomGoal) || 5000));
+      const views = Math.max(0, Number(state.views) || 0);
+      const uploads = Math.max(1, Number(state.uploadsPerMonth) || 1);
+      const avg = Math.max(1, Number(state.avgViewsPerVideo) || Math.round(views / uploads) || 1);
+      const incomePerView = views > 0 ? monthlyIncome / views : 0;
+      const remainingIncome = Math.max(0, goal - monthlyIncome);
+      const additionalViews = incomePerView > 0 ? Math.ceil(remainingIncome / incomePerView) : 0;
+      const additionalVideos = additionalViews > 0 ? Math.ceil(additionalViews / avg) : 0;
+      const requiredTotalViews = remainingIncome > 0 && incomePerView > 0 ? Math.ceil(goal / incomePerView) : 0;
+      const requiredAvgViews = requiredTotalViews > 0 ? Math.ceil(requiredTotalViews / uploads) : 0;
+      return { platforms, ranked, active, monthlyIncome, monthlySponsor, goal, views, uploads, avg, incomePerView, remainingIncome, additionalViews, additionalVideos, requiredAvgViews, requiredTotalViews };
+    }
+
+    function getRealityCases(m = getPlannerMetrics()) {
+      const cases = [
+        { key: 'Conservative', viewsMult: 0.5, sponsorMult: 0.75 },
+        { key: 'Base', viewsMult: 1, sponsorMult: 1 },
+        { key: 'Upside', viewsMult: 2, sponsorMult: 1.25 }
+      ];
+      const viewPartBase = Math.max(0, m.monthlyIncome - m.monthlySponsor);
+      return cases.map(c => {
+        const income = Math.max(0, (viewPartBase * c.viewsMult) + (m.monthlySponsor * c.viewsMult * c.sponsorMult));
+        return { ...c, income };
+      });
+    }
+
+    function buildTodayPlan(m) {
+      const top = m.active.slice().sort((a,b)=>b.total-a.total)[0] || m.ranked[0];
+      const lib = PLANNER_LIBRARY[state.niche] || PLANNER_LIBRARY.tech;
+      const index = Math.floor((m.views + m.uploads + Math.round(m.monthlyIncome)) / 1000) % lib.hooks.length;
+      const platformNames = { yt_long: 'YouTube Long', yt_shorts: 'YouTube Shorts', tiktok: 'TikTok', ig_reels: 'Instagram Reels' };
+      const formats = { yt_long: '6–10 min deep dive', yt_shorts: '30–60 sec Short', tiktok: '45–90 sec vertical', ig_reels: '30–60 sec Reel' };
+      const ctas = { yt_long: 'Subscribe + comment', yt_shorts: 'Follow + watch full', tiktok: 'Follow + save', ig_reels: 'Save + share' };
+      return {
+        platform: platformNames[top?.id] || top?.name || 'Top platform',
+        title: lib.titles[index],
+        hook: lib.hooks[index],
+        format: formats[top?.id] || 'Short-form vertical',
+        cta: ctas[top?.id] || 'Follow + save',
+        target: `${formatCompact(m.avg)} avg views/video target • 1 planned post today`
+      };
+    }
+
+    function updateViralLab() {
+      const views = Math.max(0, Number(state.views) || 0);
+      const uploads = Math.max(1, Number(state.uploadsPerMonth) || 1);
+      const avg = Math.max(0, Number(state.avgViewsPerVideo) || (views / uploads));
+      const reach = Math.max(0, Math.min(100, Math.round(25 + Math.log10(Math.max(1, views)) * 7 + Math.min(20, uploads * 0.7) + (state.ttOver1m ? 5 : 0))));
+      const nicheBonus = ({finance:18, tech:15, education:12, lifestyle:8, entertainment:6}[state.niche] || 8);
+      const money = Math.max(0, Math.min(100, Math.round(35 + nicheBonus + (state.includeBrand ? 18 : 0) + (state.audience === 'us' ? 8 : 0) + (state.customRpmActive ? 5 : 0))));
+      const consistency = Math.max(0, Math.min(100, Math.round(20 + Math.min(55, uploads * 3) + (avg > 0 ? 15 : 0))));
+      const total = Math.max(0, Math.min(100, Math.round(reach * 0.4 + money * 0.35 + consistency * 0.25)));
+      document.getElementById('viralScoreBadge').textContent = `Score ${total}/100`;
+      [['reachScore','reachBar',reach],['moneyScore','moneyBar',money],['consistencyScore','consistencyBar',consistency]].forEach(([t,b,v]) => {
+        document.getElementById(t).textContent = v;
+        document.getElementById(b).style.width = v + '%';
+      });
+      let advice = total >= 80 ? '🔥 Strong setup: test multiple hooks, keep the best-performing format, and reuse the winner across platforms.' : total >= 60 ? '⚡ Good base: strengthen the first 2 seconds and publish consistently before adding complexity.' : '🧪 Test mode: focus on one repeatable format, a clear hook, and enough posts to learn what works.';
+      if (avg > 0 && views > 0) advice += ` Current plan: ~${formatCompact(avg)} views/video across ${uploads} uploads/month.`;
+      document.getElementById('viralAdvice').textContent = advice;
+    }
+
+    function generateContentIdeas() {
+      const pool = PLANNER_LIBRARY[state.niche] || PLANNER_LIBRARY.tech;
+      const baseOffset = Math.floor((Number(state.views) || 0) / 10000 + (Number(state.uploadsPerMonth) || 0));
+      const offset = (baseOffset + ideaSeed) % pool.hooks.length;
+      const ideas = [0,1,2].map(i => ({ title: pool.titles[(offset+i)%pool.titles.length], hook: pool.hooks[(offset+i)%pool.hooks.length], format: ['Hook → Demo → Payoff','Problem → Test → Verdict','Question → Explain → CTA'][i] }));
+      document.getElementById('ideaList').innerHTML = ideas.map((x,i) => `<div class="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-2"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold text-pink-300">${i+1}. ${x.title}</span><button type="button" class="copy-idea text-[9px] text-zinc-400 hover:text-white underline" data-idea="${x.title.replace(/"/g, '&quot;')} | ${x.hook.replace(/"/g, '&quot;')} | ${x.format.replace(/"/g, '&quot;')}">Copy</button></div><div class="text-[10px] font-semibold text-white mt-0.5">${x.hook}</div><div class="text-[9px] text-zinc-500 mt-0.5">${x.format}</div></div>`).join('');
+    }
+
+    document.getElementById('ideaList').addEventListener('click', function (e) {
+      const b = e.target && e.target.closest ? e.target.closest('.copy-idea') : null;
+      if (!b || !b.dataset.idea) return;
+      copyToClipboard(b.dataset.idea, 'Idea copied!');
+    });
+
+    function getStrategyModel(m) {
+      const monthlyHours = Math.max(5, Number(state.strategyHoursPerWeek) || 12) * 4.345;
+      const timePerVideo = { yt_long: 4.0, yt_shorts: 0.75, tiktok: 0.8, ig_reels: 0.7 };
+      const weightsByMode = {
+        balanced: { yt_long: 0.45, yt_shorts: 0.20, tiktok: 0.20, ig_reels: 0.15 },
+        revenue: { yt_long: 0.65, yt_shorts: 0.10, tiktok: 0.15, ig_reels: 0.10 },
+        growth: { yt_long: 0.20, yt_shorts: 0.35, tiktok: 0.30, ig_reels: 0.15 }
+      };
+      const weights = weightsByMode[state.strategyMode] || weightsByMode.balanced;
+      const rows = m.platforms.map(p => {
+        const perVideo = p.total / Math.max(1, state.uploadsPerMonth);
+        const incomePerHour = perVideo / timePerVideo[p.id];
+        return { p, hours: timePerVideo[p.id], perVideo, incomePerHour, weight: weights[p.id] || 0 };
+      });
+      const best = rows.slice().sort((a,b)=>b.incomePerHour-a.incomePerHour)[0];
+      const allocation = rows.map(r => ({ ...r, monthlyVideos: Math.max(0, Math.floor((monthlyHours * r.weight) / r.hours)) }));
+      const projected = allocation.reduce((sum,r)=>sum + r.monthlyVideos*r.perVideo, 0);
+      const remaining = Math.max(0, m.goal - m.monthlyIncome);
+      const bestMonthlyPerHour = best ? best.incomePerHour : 0;
+      const hoursToGoalMonthly = bestMonthlyPerHour > 0 ? remaining / bestMonthlyPerHour : 0;
+      const weeklyHoursToGoal = hoursToGoalMonthly > 0 ? hoursToGoalMonthly / 4.345 : 0;
+      return { monthlyHours, rows, best, allocation, projected, remaining, weeklyHoursToGoal };
+    }
+
+    function renderCreatorMoat() {
+      const m = getPlannerMetrics();
+      const { platforms } = calculateMetrics();
+      const selected = platforms.filter(p => state.stackSelected[p.id]);
+      const active = selected.length ? selected : platforms.slice(0, 1);
+      const income = active.reduce((sum,p)=>sum+p.total,0);
+      const sorted = active.slice().sort((a,b)=>b.total-a.total);
+      const topShare = income > 0 ? sorted[0].total / income : 1;
+      const diversity = Math.min(100, Math.round((active.length / 4) * 100));
+      const concentration = Math.round(topShare * 100);
+      const hours = Number(state.strategyHoursPerWeek) || 12;
+      const workload = hours >= 45 ? 100 : hours >= 35 ? 80 : hours >= 25 ? 60 : hours >= 15 ? 35 : 15;
+      const gapPct = m.goal > 0 ? Math.max(0, Math.min(100, Math.round((m.goal-income)/m.goal*100))) : 0;
+      const score = Math.max(0, Math.min(100, Math.round(diversity*0.30 + (100-concentration)*0.30 + (100-workload)*0.20 + (100-gapPct)*0.20)));
+      let action, reason, level;
+      if (concentration >= 80) { action='2nd platformを育てる'; reason=`収益の約${concentration}%が1媒体に集中しています。主力を維持しながら、週1〜2本を別媒体へ横展開すると依存リスクを下げられます。`; level='HIGH DEPENDENCY'; }
+      else if (workload >= 80) { action='制作工程を軽くする'; reason=`週${hours}時間の制作負荷は継続リスクが高めです。短尺の再利用・テンプレート化を優先してください。`; level='BURNOUT RISK'; }
+      else if (gapPct >= 70) { action='目標を段階化する'; reason=`目標まで約${gapPct}%の収益ギャップがあります。30日目標と90日目標に分け、まず再現性のある投稿量を作るのが安全です。`; level='GOAL GAP'; }
+      else if (state.includeBrand && income > 0 && sorted[0] && sorted[0].brandRev / Math.max(sorted[0].total,0.001) > 0.65) { action='広告収益の柱を作る'; reason='現在の主力収益が案件依存になっています。検索・長尺・シリーズ型コンテンツで広告収益の比率を上げる余地があります。'; level='SPONSOR DEPENDENCY'; }
+      else { action='勝ちパターンを複製する'; reason='大きな依存リスクは見当たりません。現在の上位プラットフォームの型を、別テーマ・別切り口へ複製して強い資産を増やしましょう。'; level='HEALTHY'; }
+      document.getElementById('moatScore').textContent = `${score}/100`;
+      document.getElementById('moatDiversity').textContent = `${active.length}/4 platforms`;
+      document.getElementById('moatConcentration').textContent = `${concentration}% top platform`;
+      document.getElementById('moatWorkload').textContent = hours >= 35 ? 'High' : hours >= 20 ? 'Medium' : 'Low';
+      document.getElementById('moatGoalGap').textContent = `${gapPct}% remaining`;
+      document.getElementById('moatLevel').textContent = level;
+      document.getElementById('moatAction').textContent = action;
+      document.getElementById('moatReason').textContent = reason;
+    }
+
+    function renderStrategyLab() {
+      const m = getPlannerMetrics();
+      const s = getStrategyModel(m);
+      document.getElementById('strategyHoursSlider').value = state.strategyHoursPerWeek;
+      document.getElementById('forecastGrowthSlider').value = state.forecastGrowth;
+      const goalInput = document.getElementById('freedomGoalInput');
+      if (goalInput && document.activeElement !== goalInput) goalInput.value = state.freedomGoal;
+      document.getElementById('strategyHoursLabel').textContent = `${state.strategyHoursPerWeek}h`;
+      document.getElementById('strategyMonthlyHours').textContent = `${Math.round(s.monthlyHours)}h`;
+      document.getElementById('strategyBestPlatform').textContent = s.best ? s.best.p.shortName : '—';
+      document.getElementById('strategyIncomePerHour').textContent = s.best ? `${formatCurrency(s.best.incomePerHour)}/h` : '$0/h';
+      document.getElementById('strategyBestNote').textContent = s.best ? `${formatCurrency(s.best.perVideo)}/video ÷ ~${s.best.hours}h production` : 'No usable income data';
+      document.querySelectorAll('.strategy-mode').forEach(btn => {
+        const active = btn.id === `strategy${state.strategyMode.charAt(0).toUpperCase()+state.strategyMode.slice(1)}Btn`;
+        btn.className = `strategy-mode px-2 py-1 rounded-md text-[10px] ${active ? 'font-bold bg-emerald-500/20 text-emerald-300' : 'font-semibold text-zinc-400 hover:text-zinc-200'}`;
+      });
+      document.getElementById('strategyAllocation').innerHTML = s.allocation.map(r => `<div class="flex items-center justify-between gap-2 text-[9px]"><span class="text-zinc-400 truncate">${r.p.shortName}</span><strong class="text-violet-300">${r.monthlyVideos} videos</strong></div>`).join('');
+      document.getElementById('strategyProjectedIncome').textContent = `${formatCurrency(s.projected)}/mo`;
+      if (m.monthlyIncome >= m.goal) {
+        document.getElementById('strategyGoalHours').textContent = '🎉 Goal already reached';
+      } else if (s.weeklyHoursToGoal > 0) {
+        document.getElementById('strategyGoalHours').textContent = `≈ ${s.weeklyHoursToGoal.toFixed(1)}h/week at best current efficiency`;
+      } else {
+        document.getElementById('strategyGoalHours').textContent = 'Goal cannot be estimated yet';
+      }
+      document.getElementById('strategyGoalNote').textContent = `Projected new-plan income is ${formatCurrency(s.projected)}/mo before adding any existing baseline. Planning estimate only.`;
+    }
+
+    function renderGrowthPlanner() {
+      const m = getPlannerMetrics();
+      const plan = buildTodayPlan(m);
+      const today = new Date();
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const formats = ['Hook / Story', 'Tutorial', 'Comparison', 'Case Study', 'FAQ / Mistake', 'Challenge', 'Best-of / Recap'];
+      const lib = PLANNER_LIBRARY[state.niche] || PLANNER_LIBRARY.tech;
+      const weeklyPosts = Math.max(1, Math.min(7, Math.round(m.uploads / 4.345)));
+      const postSlots = new Set();
+      if (weeklyPosts >= 7) { for (let i=0;i<7;i++) postSlots.add(i); }
+      else { for (let j=0;j<weeklyPosts;j++) postSlots.add(Math.round(j * 6 / Math.max(1, weeklyPosts - 1))); }
+
+      document.getElementById('todayPlanPlatform').textContent = plan.platform;
+      document.getElementById('todayPlanTitle').textContent = plan.title;
+      document.getElementById('todayPlanHook').textContent = plan.hook;
+      document.getElementById('todayPlanFormat').textContent = plan.format;
+      document.getElementById('todayPlanCta').textContent = plan.cta;
+      document.getElementById('todayPlanTarget').textContent = plan.target;
+
+      const calendar = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        const shouldPost = postSlots.has(i);
+        const format = formats[i % formats.length];
+        const hook = lib.hooks[i % lib.hooks.length];
+        calendar.push(`<div class="flex items-center gap-2 rounded-lg border ${shouldPost ? 'border-violet-500/20 bg-zinc-950/80' : 'border-zinc-800/70 bg-zinc-950/40'} px-2 py-1.5">
+          <div class="w-10 shrink-0 text-center"><div class="text-[9px] text-zinc-500">${i===0?'TODAY':days[d.getDay()]}</div><div class="text-[11px] font-extrabold ${i===0?'text-emerald-300':'text-white'}">${d.getMonth()+1}/${d.getDate()}</div></div>
+          <div class="min-w-0 flex-1"><div class="text-[10px] font-bold ${shouldPost?'text-violet-300':'text-zinc-500'}">${shouldPost?'POST':'RECOVER'} • ${format}</div><div class="text-[9px] text-zinc-500 truncate">${shouldPost?hook:'Analyze retention, comments and saves'}</div></div>
+          <span class="text-[9px] font-bold ${shouldPost?'text-emerald-300':'text-zinc-600'}">${shouldPost?'✓':'—'}</span>
+        </div>`);
+      }
+      document.getElementById('weeklyCalendar').innerHTML = calendar.join('');
+      document.getElementById('weeklyUploadTarget').textContent = `${weeklyPosts} posts / 7 days`;
+
+      const pct = m.goal > 0 ? Math.min(100, Math.round((m.monthlyIncome / m.goal) * 100)) : 0;
+      document.getElementById('goalCurrentIncome').textContent = formatCurrency(m.monthlyIncome);
+      document.getElementById('goalTargetIncome').textContent = formatCurrency(m.goal);
+      document.getElementById('goalPlannerBar').style.width = `${pct}%`;
+      if (m.monthlyIncome >= m.goal) {
+        document.getElementById('goalStatusBadge').textContent = 'GOAL REACHED';
+        document.getElementById('goalStatusBadge').className = 'text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
+        document.getElementById('goalViewsNeeded').textContent = '0';
+        document.getElementById('goalVideosNeeded').textContent = '0';
+        document.getElementById('goalExplanation').textContent = '現在の選択プラットフォーム合算で目標収益を上回っています。余力は投稿品質・保存率・案件単価の改善に回せます。';
+      } else if (!m.incomePerView) {
+        document.getElementById('goalStatusBadge').textContent = 'NO DATA';
+        document.getElementById('goalViewsNeeded').textContent = '—';
+        document.getElementById('goalVideosNeeded').textContent = '—';
+        document.getElementById('goalExplanation').textContent = '収益計算に使える再生数がありません。まず月間再生数を設定してください。';
+      } else {
+        document.getElementById('goalStatusBadge').textContent = `${pct}% COMPLETE`;
+        document.getElementById('goalStatusBadge').className = 'text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300';
+        document.getElementById('goalViewsNeeded').textContent = formatCompact(m.additionalViews);
+        document.getElementById('goalVideosNeeded').textContent = formatCompact(m.additionalVideos);
+        document.getElementById('goalExplanation').textContent = `現在の平均 ${formatCompact(m.avg)} views/video を維持した場合の概算です。現在の月間投稿数 ${m.uploads} 本を維持するなら、追加で必要な平均再生数は約 ${formatCompact(m.requiredAvgViews)} views/video。収益は実績ではなく設定したRPM・案件条件からの試算です。`;
+      }
+    }
+
+    function renderRealityCheck() {
+      const m = getPlannerMetrics();
+      const goal = m.goal;
+      const base = m.monthlyIncome;
+      const cases = getRealityCases(m);
+      const ids = [
+        ['realityConservativeIncome','realityConservativeViews','realityConservativeGap'],
+        ['realityBaseIncome','realityBaseViews','realityBaseGap'],
+        ['realityUpsideIncome','realityUpsideViews','realityUpsideGap']
+      ];
+      cases.forEach((c, i) => {
+        const ids3 = ids[i];
+        document.getElementById(ids3[0]).textContent = `${formatCurrency(c.income)}/mo`;
+        document.getElementById(ids3[1]).textContent = `~${formatCompact(Math.max(0, m.views * c.viewsMult))} monthly views`;
+        const gap = goal - c.income;
+        document.getElementById(ids3[2]).textContent = gap <= 0 ? `✓ ${formatCurrency(Math.abs(gap))} above goal` : `Gap: ${formatCurrency(gap)}`;
+      });
+      const insight = cases[0].income < goal && cases[2].income >= goal
+        ? 'レンジ内で目標到達条件が変わります。まずはBaseを再現しつつ、2倍再生を狙う前に「平均再生数・保存・コメント」など実測できる指標を伸ばすのがおすすめです。'
+        : cases[0].income >= goal
+          ? '控えめケースでも目標ラインを超えています。次は投稿量を増やすより、制作時間を減らしながら同じ収益を維持できるかを検証してください。'
+          : '控えめケースでは目標に届きません。投稿数だけを増やす前に、単価の高いプラットフォーム・案件単価・平均再生数のどれを改善するか1つ選ぶのが安全です。';
+      document.getElementById('realityInsight').textContent = `BASE現在値: ${formatCurrency(base)}/月。${insight}`;
+    }
+
+    function renderHealthCheck() {
+      const views = Math.max(0, Number(state.views) || 0);
+      const uploads = Math.max(1, Number(state.uploadsPerMonth) || 1);
+      const avg = Math.max(1, Number(state.avgViewsPerVideo) || 1);
+      const expectedAvg = views / uploads;
+      const mismatch = expectedAvg > 0 ? Math.abs(avg - expectedAvg) / expectedAvg : 0;
+      const selectedCount = Object.values(state.stackSelected || {}).filter(Boolean).length;
+      const monthlyHours = Math.max(5, Number(state.strategyHoursPerWeek) || 12) * 4.345;
+      const perVidTimeMap = { yt_long: 3.5, yt_shorts: 0.75, tiktok: 0.8, ig_reels: 0.7 };
+      const activePlats = Object.keys(state.stackSelected || {}).filter(k => state.stackSelected[k]);
+      const maxTimePerVid = activePlats.length
+        ? Math.max(...activePlats.map(k => perVidTimeMap[k] || 1.5))
+        : 2.0;
+      const estimatedProductionHours = state.uploadsPerMonth * maxTimePerVid;
+      const checks = [];
+      checks.push(mismatch <= 0.15
+        ? ['PASS','View math','月間再生数と平均再生数の整合性は良好です。']
+        : ['WARN','View math',`平均再生数 ${formatCompact(avg)} と、月間再生数÷投稿本数 ${formatCompact(expectedAvg)} に差があります。`]);
+      checks.push(selectedCount > 0
+        ? ['PASS','Platform stack',`${selectedCount} platform${selectedCount>1?'s':''} selected.`]
+        : ['WARN','Platform stack','No platform is selected; planner uses a fallback platform.']);
+      checks.push(state.ttOver1m || !state.stackSelected?.tiktok
+        ? ['PASS','TikTok eligibility','TikTok reward calculation is aligned with the current 1m+ setting.']
+        : ['WARN','TikTok eligibility','TikTok is selected but the 1m+ qualification switch is off, so reward revenue is $0.']);
+      checks.push(state.customRpmActive && state.customYtRpm === 0
+        ? ['WARN','Custom RPM','YouTube Long RPM is set to $0, so its ad estimate is intentionally zero.']
+        : ['PASS','RPM inputs','RPM inputs are usable for the current calculation.']);
+      checks.push(estimatedProductionHours <= monthlyHours * 0.9
+        ? ['PASS','Workload',`Estimated production load is below ~90% of the declared ${monthlyHours.toFixed(0)}h/month capacity.`]
+        : ['WARN','Workload',`Estimated production load may approach/exceed the declared ${monthlyHours.toFixed(0)}h/month capacity.`]);
+      const score = Math.round((checks.filter(c => c[0] === 'PASS').length / Math.max(1, checks.length)) * 100);
+      document.getElementById('healthScore').textContent = `${score}/100`;
+      document.getElementById('healthScore').className = `text-2xl font-black ${score>=80?'text-emerald-300':score>=60?'text-amber-300':'text-rose-300'}`;
+      document.getElementById('healthChecks').innerHTML = checks.map(c => `<div class="rounded-lg border ${c[0]==='PASS'?'border-emerald-500/20 bg-emerald-500/5':'border-amber-500/20 bg-amber-500/5'} p-2"><div class="flex items-center justify-between gap-2"><span class="text-[9px] font-bold ${c[0]==='PASS'?'text-emerald-300':'text-amber-300'}">${c[0]}</span><span class="text-[10px] font-extrabold text-white">${c[1]}</span></div><div class="text-[9px] leading-relaxed text-zinc-500 mt-1">${c[2]}</div></div>`).join('');
+      const recommendation = mismatch > 0.15
+        ? `平均再生数を ${formatCompact(Math.round(expectedAvg))} views/video に合わせると、目標計算が一貫します。`
+        : selectedCount === 0
+          ? '収益を比較したいプラットフォームを1つ以上選択してください。'
+          : (!state.ttOver1m && state.stackSelected?.tiktok)
+            ? 'TikTokを収益源として使うなら、実際の資格条件を満たした後に1m+をONにしてください。'
+            : estimatedProductionHours > monthlyHours * 0.9
+              ? '投稿本数を増やす前に、ショート化・再利用・テンプレ化で制作時間を下げるのがおすすめです。'
+              : '入力状態は安定しています。次は実績RPM・平均再生数を実データに合わせて更新してください。';
+      document.getElementById('healthRecommendation').textContent = recommendation;
+      document.getElementById('healthAutoFixBtn').disabled = mismatch <= 0.15;
+      document.getElementById('healthAutoFixBtn').classList.toggle('opacity-40', mismatch <= 0.15);
+    }
+
+    function renderImpactLab() {
+      const m = getPlannerMetrics();
+      const base = m.monthlyIncome;
+      const target = m.goal;
+      const scenarios = [];
+      const makeScenario = (label, sub, income, detail, score) => ({label, sub, income, detail, score});
+
+      const viewsIncome = base * 1.5;
+      scenarios.push(makeScenario('Views +50%', '同じ単価で再生数を増やす', viewsIncome, `+${formatCurrency(Math.max(0, viewsIncome-base))}/mo`, viewsIncome-base));
+
+      const uploadIncome = base * 1.25;
+      scenarios.push(makeScenario('Posts +25%', '同じ平均再生数で投稿本数を増やす', uploadIncome, `+${formatCurrency(Math.max(0, uploadIncome-base))}/mo`, uploadIncome-base));
+
+      const adRevBase = Math.max(0, base - m.monthlySponsor);
+      const rpmIncome = (adRevBase * 1.25) + m.monthlySponsor;
+      scenarios.push(makeScenario('RPM +25%', '高単価ジャンル・実測RPMを改善', rpmIncome, `+${formatCurrency(Math.max(0, rpmIncome-base))}/mo`, rpmIncome-base));
+
+      const sponsorIncome = state.includeBrand ? (adRevBase + m.monthlySponsor * 1.20) : (base + Math.max(adRevBase * 0.25, 150));
+      const sponsorSub = state.includeBrand ? '案件単価・案件数を+20%改善' : '企業案件（PR）を新規導入';
+      scenarios.push(makeScenario(state.includeBrand ? 'Deals +20%' : 'Add Deals', sponsorSub, sponsorIncome, `+${formatCurrency(Math.max(0, sponsorIncome-base))}/mo`, sponsorIncome-base));
+
+      const best = scenarios.reduce((a,b) => b.score > a.score ? b : a, scenarios[0]);
+      document.getElementById('impactCards').innerHTML = scenarios.map((x,i) => {
+        const pct = base > 0 ? Math.round((x.income/base)*100) : 0;
+        const gap = Math.max(0, target-x.income);
+        return `<div class="rounded-xl border ${i===scenarios.indexOf(best)?'border-cyan-400/50 ring-1 ring-cyan-400/20':'border-zinc-800'} bg-zinc-950/80 p-2.5">
+          <div class="flex items-center justify-between gap-1"><span class="text-[10px] font-extrabold text-white">${x.label}</span>${i===scenarios.indexOf(best)?'<span class="text-[8px] font-bold text-cyan-300">BEST</span>':''}</div>
+          <div class="text-[9px] text-zinc-500 mt-1">${x.sub}</div>
+          <div class="text-sm font-black text-cyan-300 mt-2">${formatCurrency(x.income)}/mo</div>
+          <div class="text-[9px] text-emerald-300 mt-0.5">${x.detail} • ${pct}% of current</div>
+          <div class="text-[9px] text-zinc-500 mt-1">${gap>0?`Goal gap: ${formatCurrency(gap)}`:'Goal reached'}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('impactBestBadge').textContent = `BEST: ${best.label}`;
+      document.getElementById('impactRecommendation').textContent = `${best.label} is the strongest single lever in this simplified test.`;
+      document.getElementById('impactExplanation').textContent = `Current estimate ${formatCurrency(base)}/mo vs goal ${formatCurrency(target)}/mo. The four tests intentionally change one factor at a time and are comparison scenarios, not guaranteed outcomes. Before increasing workload, verify whether your real analytics support the change.`;
+    }
+
+    function renderForecastLab() {
+      const m = getPlannerMetrics();
+      const growth = Math.max(0, Math.min(30, Number(state.forecastGrowth) || 0)) / 100;
+      const months = [1, 2, 3];
+      const values = months.map(month => Math.max(0, m.monthlyIncome * Math.pow(1 + growth, month)));
+      const ids = [['forecast30','forecast30Gap'],['forecast60','forecast60Gap'],['forecast90','forecast90Gap']];
+      values.forEach((income, i) => {
+        document.getElementById(ids[i][0]).textContent = `${formatCurrency(income)}/mo`;
+        const gap = m.goal - income;
+        document.getElementById(ids[i][1]).textContent = gap <= 0 ? `✓ ${formatCurrency(Math.abs(gap))} above goal` : `Gap: ${formatCurrency(gap)}`;
+      });
+      document.getElementById('forecastGrowthLabel').textContent = `${Math.round(growth*100)}%/mo`;
+      document.getElementById('forecastGrowthSliderValue').textContent = `${Math.round(growth*100)}%`;
+      const breakEvenMonth = m.monthlyIncome >= m.goal ? 0 : growth > 0 && m.monthlyIncome > 0 ? Math.ceil(Math.log(m.goal / m.monthlyIncome) / Math.log(1 + growth)) : null;
+      document.getElementById('forecastBreakEven').textContent = breakEvenMonth === 0 ? 'Goal: already reached' : breakEvenMonth && breakEvenMonth <= 24 ? `Goal estimate: ~${breakEvenMonth} month${breakEvenMonth===1?'':'s'}` : 'Goal estimate: not reachable with current assumptions';
+      let guard = growth === 0 ? '成長率0%では現在の収益がそのまま続く前提です。' : `月${Math.round(growth*100)}%成長を3回連続で達成する前提です。実績が追いつかなければ予測は下振れします。`;
+      if (m.monthlyIncome <= 0) guard += ' 現在の収益が0のため、成長率を変えても予測は0です。';
+      if (growth >= 0.15) guard += ' 15%以上の月次成長はかなり強い前提なので、実績推移と照合してください。';
+      document.getElementById('forecastGuard').textContent = guard;
+    }
+
+    function render() {
+      syncControlUI();
+      persistScenarioState();
+      updateAffiliateBanner();
+      document.getElementById('viewsDisplay').textContent = formatNumber(state.views);
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const v = Number(btn.dataset.views);
+        if (v === state.views) {
+          btn.className = 'preset-btn py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+        } else {
+          btn.className = 'preset-btn py-0.5 rounded text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 border border-zinc-700/60 transition';
+        }
+      });
+
+      const { platforms, ranked } = calculateMetrics();
+      const maxTotal = Math.max(...ranked.map(p => p.total), 1);
+
+      const chartEl = document.getElementById('comparisonChart');
+      chartEl.innerHTML = ranked.map((p, index) => {
+        const adPct = (p.adRev / maxTotal) * 100;
+        const brandPct = (p.brandRev / maxTotal) * 100;
+        const ratioOfTop = maxTotal > 0 ? Math.round((p.total / maxTotal) * 100) : 0;
+        const rankBadge = index === 0
+          ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">#1 TOP</span>`
+          : `<span class="text-[10px] font-medium text-zinc-500">${ratioOfTop}%</span>`;
+
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full ${p.dotColor} shrink-0"></span>
+                <span class="font-semibold text-zinc-100 truncate">${p.name}</span>
+                ${rankBadge}
+              </div>
+              <div class="flex items-center gap-2 shrink-0 tabular-nums">
+                <span class="text-[10px] text-zinc-400 hidden sm:inline">
+                  Ad ${formatCurrency(p.adRev)} + PR ${formatCurrency(p.brandRev)}
+                </span>
+                <span class="font-extrabold ${p.accent}">${formatCurrency(p.total)}<span class="text-[10px] font-normal text-zinc-400">/mo</span></span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-zinc-950 rounded-full overflow-hidden flex border border-zinc-800/90">
+              <div class="h-full bg-cyan-400 transition-all duration-200" style="width: ${adPct}%"></div>
+              <div class="h-full bg-emerald-400 transition-all duration-200" style="width: ${brandPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const topPlatform = ranked[0];
+      const runnerUp = ranked[1];
+      const lowestPlatform = ranked[ranked.length - 1];
+      const diffVsSecond = topPlatform.total - runnerUp.total;
+      const multipleVsLowest = lowestPlatform.total > 0 ? (topPlatform.total / lowestPlatform.total).toFixed(1) : '∞';
+
+      document.getElementById('gapInsight').innerHTML = `
+        <span class="text-zinc-400 truncate">
+          <strong class="text-white">${topPlatform.shortName}</strong> leads by
+          <strong class="text-emerald-400">+${formatCurrency(diffVsSecond)}/mo</strong> over ${runnerUp.shortName}
+        </span>
+        <span class="shrink-0 font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-md">
+          ${multipleVsLowest}x vs ${lowestPlatform.shortName}
+        </span>
+      `;
+
+      let stackSum = 0;
+      let activeCount = 0;
+      platforms.forEach(p => {
+        if (state.stackSelected[p.id]) {
+          stackSum += p.total;
+          activeCount++;
+        }
+      });
+      const goalVal = Math.max(1000, Math.min(50000, Number(state.freedomGoal) || 5000));
+      const pct = Math.min(100, Math.round((stackSum / goalVal) * 100));
+      const rawPct = Math.round((stackSum / goalVal) * 100);
+
+      document.getElementById('stackTotalDisplay').textContent = `${formatCurrency(stackSum)}/mo`;
+      document.getElementById('freedomProgressBar').style.width = `${pct}%`;
+      document.getElementById('freedomPctText').textContent = `${rawPct}% of Goal`;
+
+      const statusEl = document.getElementById('freedomStatusText');
+      if (activeCount === 0) {
+        statusEl.innerHTML = `<span class="text-amber-300">Select at least 1 platform above to calculate stack</span>`;
+      } else if (stackSum >= goalVal) {
+        const surplus = stackSum - goalVal;
+        statusEl.innerHTML = `<span class="text-emerald-400 font-bold">🎉 Full-Time Ready!</span> (+${formatCurrency(surplus)}/mo above living goal across ${activeCount} platforms)`;
+      } else {
+        const gap = goalVal - stackSum;
+        statusEl.innerHTML = `<span class="text-zinc-300">${formatCurrency(gap)}/mo away from quitting day job (${activeCount} active platforms)</span>`;
+      }
+
+      const goalLabelEl = document.getElementById('goalLabelAmount');
+      const goalLabelJpEl = document.getElementById('goalLabelAmountJp');
+      if (goalLabelEl) goalLabelEl.textContent = `${formatCurrency(goalVal)}/mo`;
+      if (goalLabelJpEl) goalLabelJpEl.textContent = `(月${formatCurrency(goalVal)}達成ライン)`;
+      const goalGrid = document.getElementById('goalGrid');
+      goalGrid.innerHTML = platforms.map(p => {
+        const needed = p.effPerK > 0 ? Math.ceil((goalVal / p.effPerK) * 1000) : 0;
+        const displayVal = needed > 0 ? formatCompact(needed) : 'N/A';
+        return `
+          <div class="bg-zinc-900 border border-zinc-800 rounded-lg py-1 px-1">
+            <div class="text-[9px] text-zinc-400 truncate">${p.shortName}</div>
+            <div class="font-bold ${p.accent}">${displayVal}</div>
+          </div>
+        `;
+      }).join('');
+
+      const ytNeeded = platforms[0].effPerK > 0 ? Math.ceil((goalVal / platforms[0].effPerK) * 1000) : 0;
+      const perVidNeeded = ytNeeded > 0 ? Math.ceil(ytNeeded / state.uploadsPerMonth) : 0;
+      document.getElementById('goalPerVideoText').textContent = ytNeeded > 0
+        ? `YT: ~${formatCompact(perVidNeeded)}/vid × ${state.uploadsPerMonth} vids`
+        : '';
+
+      const grid = document.getElementById('platformGrid');
+      grid.innerHTML = platforms.map(p => {
+        const isWinner = p.id === topPlatform.id && p.total > 0;
+        const netTakeHome = p.total * 0.72;
+        const perVideo = p.total / Math.max(1, state.uploadsPerMonth);
+        return `
+          <div class="bg-zinc-900/95 border ${isWinner ? 'border-emerald-500/50 ring-1 ring-emerald-500/20' : 'border-zinc-800 hover:border-zinc-700'} rounded-2xl p-3 flex flex-col justify-between transition shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-1.5 mb-1">
+                <div class="font-bold text-sm text-white truncate">
+                  ${p.name}
+                  <span class="jp-guide-inline block text-[10px] font-normal text-zinc-400">${p.jpName}</span>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${p.badgeColor}">
+                  ${p.badge}
+                </span>
+              </div>
+
+              <div class="flex items-baseline justify-between my-1">
+                <div>
+                  <span class="text-xl sm:text-2xl font-extrabold tracking-tight ${p.accent} tabular-nums">${formatCurrency(p.total)}</span>
+                  <span class="text-[11px] text-zinc-400">/mo</span>
+                </div>
+                <div class="text-right tabular-nums">
+                  <div class="text-[11px] font-semibold text-zinc-300">${formatCurrency(perVideo)}<span class="text-[10px] text-zinc-500">/vid</span></div>
+                  <div class="text-[10px] text-emerald-400/90">Net ~${formatCurrency(netTakeHome)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1.5 border-t border-zinc-800/80 text-[11px] space-y-0.5">
+              <div class="flex justify-between text-zinc-300">
+                <span class="text-zinc-400">Ad / View Payout <span class="jp-guide-inline">(再生報酬)</span>:</span>
+                <span class="font-semibold tabular-nums text-cyan-300">${formatCurrency(p.adRev)}</span>
+              </div>
+              <div class="flex justify-between text-zinc-300">
+                <span class="text-zinc-400">Est. Brand Deals <span class="jp-guide-inline">(企業案件)</span>:</span>
+                <span class="font-semibold tabular-nums ${state.includeBrand ? 'text-emerald-300' : 'text-zinc-500'}">
+                  ${state.includeBrand ? formatCurrency(p.brandRev) : 'Off'}
+                </span>
+              </div>
+              <div class="text-[10px] text-zinc-500 pt-0.5 truncate">${p.note}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderSavedList();
+      renderGrowthPlanner();
+      renderForecastLab();
+      renderStrategyLab();
+      renderCreatorMoat();
+      renderRealityCheck();
+      renderImpactLab();
+      renderHealthCheck();
+      updateViralLab();
+      generateContentIdeas();
+    }
+
+    function getShareSummaryText() {
+      const { platforms } = calculateMetrics();
+      const nicheLabel = NICHE_DATA[state.niche].label;
+      return `📊 2026 Creator Earnings Estimate (${formatCompact(state.views)} views/mo • ${nicheLabel}):
+• YouTube Long: ${formatCurrency(platforms[0].total)}/mo
+• Instagram Reels: ${formatCurrency(platforms[1].total)}/mo
+• TikTok Rewards: ${formatCurrency(platforms[2].total)}/mo
+• YouTube Shorts: ${formatCurrency(platforms[3].total)}/mo`;
+    }
+
+    function getScenarioShareUrl() {
+      try {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('mode', state.inputMode);
+        url.searchParams.set('jp', state.showJp ? '1' : '0');
+        url.searchParams.set('v', Math.round(state.views));
+        url.searchParams.set('u', Math.round(state.uploadsPerMonth));
+        url.searchParams.set('avg', Math.round(state.avgViewsPerVideo));
+        url.searchParams.set('n', state.niche);
+        url.searchParams.set('a', state.audience);
+        url.searchParams.set('tt', state.ttOver1m ? '1' : '0');
+        url.searchParams.set('bd', state.includeBrand ? '1' : '0');
+        url.searchParams.set('cr', state.customRpmActive ? '1' : '0');
+        if (state.customRpmActive) {
+          url.searchParams.set('yr', Number(state.customYtRpm).toFixed(2));
+          url.searchParams.set('tr', Number(state.customTtRpm).toFixed(2));
+          url.searchParams.set('sc', Number(state.customSponsorCpm).toFixed(2));
+        }
+        url.searchParams.set('goal', Math.round(state.freedomGoal));
+        const _activeStack = Object.keys(state.stackSelected).filter(id => state.stackSelected[id]);
+        url.searchParams.set('stack', _activeStack.length ? _activeStack.join(',') : 'none');
+        url.searchParams.set('hours', Math.round(state.strategyHoursPerWeek));
+        url.searchParams.set('strategy', state.strategyMode);
+        url.searchParams.set('growth', Math.round(state.forecastGrowth));
+        return url.toString();
+      } catch (e) {
+        return window.location.href;
+      }
+    }
+
+    function openShareHub() {
+      document.getElementById('shareHubPreviewText').textContent = getShareSummaryText();
+      document.getElementById('shareHubModal').classList.remove('hidden');
+    }
+
+    function renderRateCardModal() {
+      const { baseSponsorCpm } = calculateMetrics();
+      const nicheLabel = NICHE_DATA[state.niche].label;
+      const avgViewsPerVid = state.inputMode === 'uploads' ? Math.max(1000, Math.round(state.avgViewsPerVideo)) : Math.max(1000, Math.round(state.views / Math.max(1, state.uploadsPerMonth)));
+      const avgViewsK = avgViewsPerVid / 1000;
+
+      const integrationRate = Math.max(150, Math.round((avgViewsK * baseSponsorCpm) / 25) * 25);
+      const dedicatedRate = Math.max(350, Math.round((integrationRate * 2.1) / 50) * 50);
+      const bundle3xRate = Math.round((integrationRate * 3 * 0.85) / 50) * 50;
+
+      document.getElementById('rcViewsSummary').textContent = `${formatCompact(avgViewsPerVid)} avg views/video (${state.uploadsPerMonth} vids/mo)`;
+
+      document.getElementById('rateTiersGrid').innerHTML = `
+        <div class="bg-zinc-950 border border-emerald-500/40 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase text-emerald-400 mb-0.5">60s Mid-Roll Integration</div>
+          <div class="text-xl font-extrabold text-white tabular-nums">${formatCurrency(integrationRate)}</div>
+          <div class="text-[10px] text-zinc-400 mt-1">Standard 45–60 sec sponsor segment inside YouTube Long-Form</div>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase text-cyan-400 mb-0.5">Dedicated Full Video</div>
+          <div class="text-xl font-extrabold text-white tabular-nums">${formatCurrency(dedicatedRate)}</div>
+          <div class="text-[10px] text-zinc-400 mt-1">100% focused review/tutorial video + pinned link</div>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase text-amber-400 mb-0.5">3-Video Bundle (15% Off)</div>
+          <div class="text-xl font-extrabold text-white tabular-nums">${formatCurrency(bundle3xRate)}</div>
+          <div class="text-[10px] text-zinc-400 mt-1">3 × 60s integrations + cross-post on Shorts/Reels</div>
+        </div>
+      `;
+
+      const pitch = `Hi [Brand Contact Name],
+
+Thanks for reaching out! I'd love to partner with [Brand Name]—your product is a great fit for my ${nicheLabel} audience.
+
+Our channel currently averages ~${formatCompact(avgViewsPerVid)} views per video (${formatCompact(state.views)} monthly views, primarily ${state.audience.toUpperCase()}). Here are our current partnership packages:
+
+• 60-Second Mid-Roll Integration: ${formatCurrency(integrationRate)}
+• Dedicated Review / Tutorial Video: ${formatCurrency(dedicatedRate)}
+• 3-Video Campaign Bundle (15% discount): ${formatCurrency(bundle3xRate)}
+
+All packages include a pinned description link and 30-day organic usage rights. Let me know which option aligns best with your upcoming campaign goals!
+
+Best regards,
+[Your Name]`;
+
+      document.getElementById('pitchTemplateText').textContent = pitch;
+    }
+
+    function drawShareCardCanvas() {
+      const canvas = document.getElementById('shareCanvas');
+      const ctx = canvas.getContext('2d');
+      const { ranked } = calculateMetrics();
+      const maxTotal = Math.max(...ranked.map(p => p.total), 1);
+      const nicheLabel = NICHE_DATA[state.niche].label;
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      bgGrad.addColorStop(0, '#09090b');
+      bgGrad.addColorStop(1, '#111827');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, 1008, 1008);
+
+      const topGrad = ctx.createLinearGradient(36, 36, 1044, 36);
+      topGrad.addColorStop(0, '#10b981');
+      topGrad.addColorStop(1, '#06b6d4');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(36, 36, 1008, 12);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.fillText('2026 CREATOR EARNINGS REPORT', 84, 118);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 62px Inter, sans-serif';
+      ctx.fillText(`${formatCompact(state.views)} Monthly Views`, 84, 196);
+
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '600 30px Inter, sans-serif';
+      ctx.fillText(`${nicheLabel} • ${state.uploadsPerMonth} vids/mo • ${state.audience.toUpperCase()}`, 84, 248);
+
+      let startY = 330;
+      const rowGap = 148;
+      ranked.forEach((p, idx) => {
+        ctx.fillStyle = idx === 0 ? 'rgba(16, 185, 129, 0.12)' : 'rgba(24, 24, 27, 0.9)';
+        ctx.strokeStyle = idx === 0 ? '#10b981' : '#27272a';
+        ctx.lineWidth = idx === 0 ? 3 : 2;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(84, startY, 912, 122, 20);
+        } else {
+          ctx.rect(84, startY, 912, 122);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 34px Inter, sans-serif';
+        ctx.fillText(`#${idx + 1}  ${p.name}`, 116, startY + 52);
+
+        ctx.fillStyle = p.hex;
+        ctx.font = '800 42px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${formatCurrency(p.total)}/mo`, 964, startY + 54);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(116, startY + 76, 848, 22, 11);
+        } else {
+          ctx.rect(116, startY + 76, 848, 22);
+        }
+        ctx.fill();
+
+        const barW = Math.max(24, (p.total / maxTotal) * 848);
+        ctx.fillStyle = p.hex;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(116, startY + 76, barW, 22, 11);
+        } else {
+          ctx.rect(116, startY + 76, barW, 22);
+        }
+        ctx.fill();
+
+        startY += rowGap;
+      });
+
+      ctx.fillStyle = '#71717a';
+      ctx.font = '600 26px Inter, sans-serif';
+      ctx.fillText('Creator Earnings & Rate Simulator (2026)', 84, 985);
+    }
+
+    function renderSavedList() {
+      const section = document.getElementById('savedSection');
+      const list = document.getElementById('savedList');
+      if (!state.savedScenarios.length) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      list.innerHTML = state.savedScenarios.map((item, idx) => `
+        <div class="flex items-center justify-between bg-zinc-950/90 border border-zinc-800 rounded-lg px-2.5 py-1 gap-2">
+          <div class="truncate">
+            <span class="font-bold text-emerald-400">${formatCompact(item.views)} views</span>
+            <span class="text-zinc-400">(${item.uploads || 10} vids) • ${item.nicheLabel}</span>
+            <div class="text-[10px] text-zinc-400 truncate">
+              YT: <strong class="text-zinc-200">${formatCurrency(item.yt)}</strong> | IG: <strong class="text-zinc-200">${formatCurrency(item.ig)}</strong> | TT: <strong class="text-zinc-200">${formatCurrency(item.tt)}</strong>
+            </div>
+          </div>
+          <button type="button" data-delete-idx="${idx}" class="delete-saved-btn text-zinc-500 hover:text-rose-400 px-1.5 py-0.5 text-xs">✕</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('savedList').addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest('.delete-saved-btn') : null;
+      if (!btn) return;
+      const idx = Number(btn.dataset.deleteIdx);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= state.savedScenarios.length) return;
+      state.savedScenarios.splice(idx, 1);
+      try { localStorage.setItem('creator_sim_saved_v23', JSON.stringify(state.savedScenarios)); } catch (err) {}
+      renderSavedList();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.classList.add('opacity-0'); }, 2400);
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(ok ? successMsg : 'Copy unavailable — please select and copy manually.');
+      }
+    }
+
+    document.getElementById('modeTotalBtn').addEventListener('click', () => {
+      state.inputMode = 'total';
+      render();
+    });
+
+    ['shareHubModal','rateCardModal','shareCardModal','guideModal'].forEach(id => {
+      const modal = document.getElementById(id);
+      if (modal) modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      ['shareHubModal','rateCardModal','shareCardModal','guideModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('modeUploadsBtn').addEventListener('click', () => {
+      state.inputMode = 'uploads';
+      state.avgViewsPerVideo = Math.max(1000, Math.round(state.views / state.uploadsPerMonth));
+      render();
+    });
+
+    document.getElementById('viewsSlider').addEventListener('input', (e) => {
+      state.views = sliderToLog(Number(e.target.value), MIN_VIEWS, MAX_VIEWS);
+      state.avgViewsPerVideo = Math.max(1000, Math.round(state.views / state.uploadsPerMonth));
+      render();
+    });
+
+    document.getElementById('uploadsCountSlider').addEventListener('input', (e) => {
+      state.uploadsPerMonth = Number(e.target.value);
+      state.views = Math.max(MIN_VIEWS, Math.min(MAX_VIEWS, state.uploadsPerMonth * state.avgViewsPerVideo));
+      render();
+    });
+
+    document.getElementById('avgViewsSlider').addEventListener('input', (e) => {
+      state.avgViewsPerVideo = sliderToLog(Number(e.target.value), 1000, 1000000);
+      state.views = Math.max(MIN_VIEWS, Math.min(MAX_VIEWS, state.uploadsPerMonth * state.avgViewsPerVideo));
+      render();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.views = Number(btn.dataset.views);
+        state.avgViewsPerVideo = Math.max(1000, Math.round(state.views / state.uploadsPerMonth));
+        render();
+      });
+    });
+
+    document.querySelectorAll('.persona-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PERSONA_PRESETS[btn.dataset.persona];
+        if (!p) return;
+        state.views = p.views;
+        state.uploadsPerMonth = p.uploads;
+        state.avgViewsPerVideo = Math.round(p.views / p.uploads);
+        state.niche = p.niche;
+        state.audience = p.audience;
+        state.ttOver1m = p.ttOver1m;
+        state.includeBrand = p.includeBrand;
+        state.customRpmActive = false;
+        applyBenchmarkDefaultsToInputs(true);
+        render();
+        showToast(`Loaded: ${p.label}`);
+      });
+    });
+
+    document.getElementById('nicheSelect').addEventListener('change', (e) => {
+      state.niche = e.target.value;
+      if (!state.customRpmActive) {
+        applyBenchmarkDefaultsToInputs(true);
+      } else {
+        applyBenchmarkDefaultsToInputs(false);
+      }
+      render();
+    });
+
+    document.getElementById('audUS').addEventListener('click', () => {
+      state.audience = 'us';
+      if (!state.customRpmActive) {
+        applyBenchmarkDefaultsToInputs(true);
+      } else {
+        applyBenchmarkDefaultsToInputs(false);
+      }
+      render();
+    });
+    document.getElementById('audGlobal').addEventListener('click', () => {
+      state.audience = 'global';
+      if (!state.customRpmActive) {
+        applyBenchmarkDefaultsToInputs(true);
+      } else {
+        applyBenchmarkDefaultsToInputs(false);
+      }
+      render();
+    });
+
+    document.getElementById('ttOver1m').addEventListener('click', () => {
+      state.ttOver1m = true;
+      render();
+    });
+    document.getElementById('ttUnder1m').addEventListener('click', () => {
+      state.ttOver1m = false;
+      render();
+    });
+
+    document.getElementById('brandDealToggle').addEventListener('change', (e) => {
+      state.includeBrand = e.target.checked;
+      render();
+    });
+
+    document.getElementById('customRpmToggle').addEventListener('change', (e) => {
+      state.customRpmActive = e.target.checked;
+      if (state.customRpmActive) {
+        document.getElementById('customYtRpm').value = state.customYtRpm;
+        document.getElementById('customTtRpm').value = state.customTtRpm;
+        document.getElementById('customSponsorCpm').value = state.customSponsorCpm;
+      }
+      render();
+    });
+
+    const _clampRpm = (v, max) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : 0; };
+    [['customYtRpm', 'customYtRpm', 100], ['customTtRpm', 'customTtRpm', 20], ['customSponsorCpm', 'customSponsorCpm', 200]].forEach(([id, key, max]) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', (e) => { state[key] = _clampRpm(e.target.value, max); render(); });
+      el.addEventListener('change', (e) => { state[key] = _clampRpm(e.target.value, max); e.target.value = state[key]; render(); });
+    });
+
+    document.getElementById('resetRpmBtn').addEventListener('click', () => {
+      applyBenchmarkDefaultsToInputs(true);
+      render();
+      showToast('Reset to 2026 niche benchmarks');
+    });
+
+    document.querySelectorAll('.stack-cb').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        state.stackSelected[e.target.dataset.plat] = e.target.checked;
+        render();
+      });
+    });
+
+    const freedomGoalInput = document.getElementById('freedomGoalInput');
+    freedomGoalInput.addEventListener('input', (e) => {
+      const raw = Number(e.target.value);
+      state.freedomGoal = Number.isFinite(raw) && raw > 0 ? Math.min(50000, raw) : 5000;
+      render();
+    });
+    freedomGoalInput.addEventListener('change', (e) => {
+      const raw = Number(e.target.value);
+      state.freedomGoal = Number.isFinite(raw) ? Math.max(1000, Math.min(50000, raw)) : 5000;
+      e.target.value = state.freedomGoal;
+      render();
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      state.showJp = !state.showJp;
+      document.body.classList.toggle('show-jp', state.showJp);
+      document.getElementById('langBtnText').textContent = state.showJp ? 'EN Only' : 'EN + 日本語';
+      persistScenarioState();
+    });
+
+    document.getElementById('topShareBtn').addEventListener('click', openShareHub);
+    document.getElementById('openShareHubBtn').addEventListener('click', openShareHub);
+    document.getElementById('closeShareHubBtn').addEventListener('click', () => {
+      document.getElementById('shareHubModal').classList.add('hidden');
+    });
+
+    document.getElementById('hubNativeShareBtn').addEventListener('click', async () => {
+      const shareText = getShareSummaryText();
+      const shareUrl = getScenarioShareUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: '2026 Creator Earnings & Rate Simulator',
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (e) {}
+      }
+      copyToClipboard(`${shareText}
+${shareUrl}`, 'Summary & URL copied to clipboard!');
+    });
+
+    document.getElementById('hubPostXBtn').addEventListener('click', () => {
+      const { platforms } = calculateMetrics();
+      const nicheLabel = NICHE_DATA[state.niche].label;
+      const tweetText = `Same ${formatCompact(state.views)} monthly views (${nicheLabel}), wildly different payouts in 2026:
+
+🔴 YouTube Long: ${formatCurrency(platforms[0].total)}/mo
+🟣 IG Reels: ${formatCurrency(platforms[1].total)}/mo
+🔵 TikTok: ${formatCurrency(platforms[2].total)}/mo
+🟡 YT Shorts: ${formatCurrency(platforms[3].total)}/mo
+
+Where would you post first? 👇`;
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(getScenarioShareUrl())}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('hubRedditBtn').addEventListener('click', () => {
+      const { platforms } = calculateMetrics();
+      const nicheLabel = NICHE_DATA[state.niche].label;
+      const title = `2026 Payout Comparison for ${formatCompact(state.views)} Monthly Views (${nicheLabel}): YT Long ${formatCurrency(platforms[0].total)} vs TikTok ${formatCurrency(platforms[2].total)}`;
+      window.open(`https://www.reddit.com/submit?title=${encodeURIComponent(title)}&url=${encodeURIComponent(getScenarioShareUrl())}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('hubCopyUrlBtn').addEventListener('click', () => {
+      copyToClipboard(getScenarioShareUrl(), 'Scenario URL copied!');
+    });
+
+    document.getElementById('hubCopyTextBtn').addEventListener('click', () => {
+      copyToClipboard(getShareSummaryText(), 'Result summary copied!');
+    });
+
+    document.getElementById('hubOpenPngBtn').addEventListener('click', () => {
+      document.getElementById('shareHubModal').classList.add('hidden');
+      drawShareCardCanvas();
+      document.getElementById('shareCardModal').classList.remove('hidden');
+    });
+
+    document.getElementById('rateCardBtn').addEventListener('click', () => {
+      renderRateCardModal();
+      document.getElementById('rateCardModal').classList.remove('hidden');
+    });
+    document.getElementById('closeRateCardBtn').addEventListener('click', () => {
+      document.getElementById('rateCardModal').classList.add('hidden');
+    });
+    document.getElementById('copyPitchBtn').addEventListener('click', () => {
+      const pitch = document.getElementById('pitchTemplateText').textContent;
+      copyToClipboard(pitch, 'Sponsorship rate email copied!');
+    });
+
+    document.getElementById('cardModalBtn').addEventListener('click', () => {
+      drawShareCardCanvas();
+      document.getElementById('shareCardModal').classList.remove('hidden');
+    });
+    document.getElementById('closeCardModalBtn').addEventListener('click', () => {
+      document.getElementById('shareCardModal').classList.add('hidden');
+    });
+
+    async function saveFile(filename, blob) {
+      try {
+        if (window.claude && typeof window.claude.use === 'function') {
+          const dl = await window.claude.use('downloads');
+          if (dl) { await dl.save({ filename, data: blob }); return true; }
+        }
+      } catch (e) {
+        if (e && e.code === 'declined') return false;
+      }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('shareCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) { showToast('PNG export failed'); return; }
+        const ok = await saveFile(`creator-earnings-${formatCompact(state.views)}.png`, blob);
+        showToast(ok ? 'Share card PNG downloaded!' : 'PNG not saved');
+      }, 'image/png');
+    });
+
+    document.getElementById('nativeShareImgBtn').addEventListener('click', () => {
+      const canvas = document.getElementById('shareCanvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'creator-earnings.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '2026 Creator Earnings Comparison' });
+            return;
+          } catch (e) {}
+        }
+        const ok = await saveFile(`creator-earnings-${formatCompact(state.views)}.png`, blob);
+        showToast(ok ? 'Saved PNG (ready to attach on social)' : 'PNG not saved');
+      }, 'image/png');
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      copyToClipboard(getScenarioShareUrl(), 'Scenario URL copied!');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      copyToClipboard(getShareSummaryText(), 'Result text copied!');
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const { platforms } = calculateMetrics();
+      const entry = {
+        timestamp: new Date().toISOString(),
+        views: state.views,
+        uploads: state.uploadsPerMonth,
+        nicheLabel: NICHE_DATA[state.niche].label,
+        audience: state.audience,
+        avgViews: state.avgViewsPerVideo,
+        includeBrand: state.includeBrand,
+        customRpmActive: state.customRpmActive,
+        customYtRpm: state.customYtRpm,
+        customTtRpm: state.customTtRpm,
+        customSponsorCpm: state.customSponsorCpm,
+        yt: platforms[0].total,
+        ig: platforms[1].total,
+        tt: platforms[2].total,
+        shorts: platforms[3].total
+      };
+      const _sig = (o) => JSON.stringify({ ...o, timestamp: 0 });
+      if (state.savedScenarios.length && _sig(state.savedScenarios[0]) === _sig(entry)) {
+        showToast('Already saved');
+        return;
+      }
+      state.savedScenarios.unshift(entry);
+      if (state.savedScenarios.length > 10) state.savedScenarios.pop();
+      try { localStorage.setItem('creator_sim_saved_v23', JSON.stringify(state.savedScenarios)); } catch (e) {}
+      renderSavedList();
+      showToast('Scenario saved!');
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!state.savedScenarios.length) return;
+      const headers = ['Date', 'Monthly Views', 'Uploads/Mo', 'Avg Views/Video', 'Niche', 'Audience', 'Brand Deals', 'Custom RPM', 'YouTube Long ($)', 'Instagram Reels ($)', 'TikTok ($)', 'YouTube Shorts ($)'];
+      const csvCell = value => {
+        const text = String(value ?? '');
+        return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+      };
+      const rows = state.savedScenarios.map(s => [
+        s.timestamp.slice(0, 10),
+        s.views,
+        s.uploads || 10,
+        s.avgViews || Math.round((s.views || 0) / Math.max(1, s.uploads || 10)),
+        s.nicheLabel,
+        (s.audience || 'us').toUpperCase(),
+        s.includeBrand ? 'Yes' : 'No',
+        s.customRpmActive ? 'Yes' : 'No',
+        Math.round(s.yt),
+        Math.round(s.ig),
+        Math.round(s.tt),
+        Math.round(s.shorts)
+      ].map(csvCell).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      saveFile('creator_earnings_v23.csv', blob).then(ok => showToast(ok ? 'CSV downloaded!' : 'CSV not saved'));
+    });
+
+    document.getElementById('clearSavedBtn').addEventListener('click', () => {
+      state.savedScenarios = [];
+      try { localStorage.removeItem('creator_sim_saved_v23'); } catch (e) {}
+      renderSavedList();
+      showToast('Saved history cleared');
+    });
+
+    document.getElementById('refreshPlannerBtn').addEventListener('click', () => {
+      renderGrowthPlanner();
+      showToast('Growth plan updated!');
+    });
+
+    document.getElementById('copyTodayPlanBtn').addEventListener('click', () => {
+      const m = getPlannerMetrics();
+      const p = buildTodayPlan(m);
+      copyToClipboard(`TODAY PLAN
+Platform: ${p.platform}
+Title: ${p.title}
+Hook: ${p.hook}
+Format: ${p.format}
+CTA: ${p.cta}
+Target: ${p.target}`, 'Today plan copied!');
+    });
+
+    document.getElementById('copyWeeklyPlanBtn').addEventListener('click', () => {
+      const m = getPlannerMetrics();
+      const lib = PLANNER_LIBRARY[state.niche] || PLANNER_LIBRARY.tech;
+      const weeklyPosts = Math.max(1, Math.min(7, Math.round(m.uploads / 4.345)));
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const lines = ['7-DAY CREATOR PLAN'];
+      for (let i=0; i<7; i++) {
+        const d = new Date(); d.setDate(d.getDate()+i);
+        lines.push(`${i===0?'TODAY':days[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}: ${i<weeklyPosts?'POST':'RECOVER'} — ${i<weeklyPosts?lib.titles[i%lib.titles.length]:'Review retention / saves / comments'}`);
+      }
+      copyToClipboard(lines.join('\n'), 'Weekly calendar copied!');
+    });
+
+    document.getElementById('forecastGrowthSlider').addEventListener('input', (e) => {
+      state.forecastGrowth = Math.max(0, Math.min(30, Number(e.target.value) || 0));
+      render();
+    });
+
+    document.getElementById('strategyHoursSlider').addEventListener('input', (e) => {
+      state.strategyHoursPerWeek = Math.max(5, Math.min(60, Number(e.target.value) || 12));
+      render();
+    });
+    document.getElementById('strategyBalancedBtn').addEventListener('click', () => { state.strategyMode = 'balanced'; render(); });
+    document.getElementById('strategyRevenueBtn').addEventListener('click', () => { state.strategyMode = 'revenue'; render(); });
+    document.getElementById('strategyGrowthBtn').addEventListener('click', () => { state.strategyMode = 'growth'; render(); });
+
+    document.getElementById('generateIdeasBtn').addEventListener('click', () => {
+      ideaSeed = (ideaSeed + 3) % 1000;
+      generateContentIdeas();
+      showToast('New ideas generated!');
+    });
+
+    document.getElementById('healthAutoFixBtn').addEventListener('click', () => {
+      state.avgViewsPerVideo = Math.max(1000, Math.min(1000000, Math.round(state.views / Math.max(1, state.uploadsPerMonth))));
+      render();
+      showToast('Average views aligned with total views / uploads');
+    });
+
+    document.getElementById('copyRealityBtn').addEventListener('click', () => {
+      const m = getPlannerMetrics();
+      const cases = getRealityCases(m);
+      copyToClipboard(
+        `30-DAY REALITY CHECK
+Conservative: ${formatCurrency(cases[0].income)}/mo
+Base: ${formatCurrency(cases[1].income)}/mo
+Upside test: ${formatCurrency(cases[2].income)}/mo
+Goal: ${formatCurrency(m.goal)}`,
+        'Reality check copied!'
+      );
+    });
+
+    document.getElementById('guideModalBtn').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.remove('hidden');
+    });
+    document.getElementById('closeGuideModalBtn').addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      const ok = window.confirm('Reset calculator settings to the default scenario? Saved scenarios will be kept.');
+      if (!ok) return;
+      state.inputMode = 'total';
+      state.views = 250000;
+      state.uploadsPerMonth = 10;
+      state.avgViewsPerVideo = 25000;
+      state.niche = 'tech';
+      state.audience = 'us';
+      state.ttOver1m = true;
+      state.includeBrand = true;
+      state.customRpmActive = false;
+      state.stackSelected = { yt_long:true, yt_shorts:true, tiktok:true, ig_reels:true };
+      state.freedomGoal = 5000;
+      state.strategyHoursPerWeek = 12;
+      state.strategyMode = 'balanced';
+      state.forecastGrowth = 5;
+      state.showJp = false;
+      applyBenchmarkDefaultsToInputs(true);
+      document.body.classList.remove('show-jp');
+      document.getElementById('langBtnText').textContent = 'EN + 日本語';
+      render();
+      try { if (window.location.search) history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) {}
+      showToast('Calculator reset to defaults. Saved scenarios kept.');
+    });
+
+    if (window.__v23SanitizeState) window.__v23SanitizeState(state);
+    if (state.inputMode === 'uploads') {
+      state.views = Math.max(MIN_VIEWS, Math.min(MAX_VIEWS, Math.round(state.uploadsPerMonth * state.avgViewsPerVideo)));
+    }
+    render();
+  </script>
+</body>
+</html>
