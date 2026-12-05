@@ -1,423 +1,926 @@
 
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#16192b">
-<title>ぬりえアトリエ</title>
-<style>
-:root{color-scheme:dark;--bg:#121526;--panel:#1d2238;--panel2:#272e49;--ink:#f5f4ff;--muted:#aeb5d0;--pink:#ff78ad;--cyan:#62e4dc;--gold:#ffd875}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#29304e 0,#16192b 48%,#111321 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-body{overscroll-behavior:none}
-button,input,select{font:inherit}
-button{color:inherit}
-.app{max-width:1120px;margin:auto;padding:18px 18px calc(30px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 20px}
-.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ff9ac4,#a780ff);display:grid;place-items:center;box-shadow:0 7px 22px #0005}
-.brandmark svg{width:31px}.brand h1{font-size:clamp(20px,4vw,27px);margin:0;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.top-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
-select,.small-btn,.tool-btn,.primary,.secondary{border:1px solid #ffffff20;background:linear-gradient(145deg,#303854,#20263d);border-radius:13px;padding:10px 13px;color:var(--ink);box-shadow:0 4px 12px #0003}
-select{max-width:190px}.small-btn{min-height:42px;cursor:pointer}
-.hero{position:relative;overflow:hidden;border:1px solid #ffffff17;border-radius:25px;padding:27px 25px 23px;background:linear-gradient(115deg,#342b56dd,#1d3950dd 65%,#264b58dd);box-shadow:0 14px 35px #0003}
-.hero h2{margin:0 0 8px;font-size:clamp(24px,5vw,39px);line-height:1.2;max-width:600px}
-.hero p{margin:0;color:#e0e4f5;max-width:560px;line-height:1.65}
-.hero .primary{margin-top:17px;background:linear-gradient(135deg,#ff77ad,#a078ff);border:0;font-weight:800;padding:13px 19px;cursor:pointer}
-.buddies{position:absolute;right:4%;bottom:5px;width:310px;height:145px;pointer-events:none}
-.buddy{position:absolute;font-size:46px;filter:drop-shadow(0 8px 8px #0005);animation:float 3.2s ease-in-out infinite}
-.buddy:nth-child(1){left:8%;top:37px;animation-delay:-.4s}.buddy:nth-child(2){left:42%;top:12px;animation-delay:-1.4s;font-size:53px}.buddy:nth-child(3){left:72%;top:52px;animation-delay:-2s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(5deg)}}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:23px 2px 12px}
-.section-title h2{font-size:18px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
-.categories{display:flex;gap:8px;overflow:auto;padding:2px 1px 12px;scrollbar-width:thin}
-.cat{flex:none;border:1px solid #ffffff1c;background:#20263c;color:#dce1f4;border-radius:999px;padding:9px 13px;cursor:pointer;white-space:nowrap}
-.cat.active{background:linear-gradient(135deg,#ff78ad,#a17cff);border-color:transparent;color:#fff;font-weight:700}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
-.card{min-width:0;text-align:left;background:linear-gradient(145deg,#272e49,#1d2237);border:1px solid #ffffff17;border-radius:17px;padding:9px;cursor:pointer;box-shadow:0 7px 18px #0002;transition:transform .15s,border-color .15s}
-.card:active{transform:scale(.97)}.thumb{height:120px;border-radius:11px;background:#fff;display:grid;place-items:center;overflow:hidden}
-.thumb svg{width:100%;height:100%}.card b{display:block;padding:9px 3px 2px;font-size:14px}.card small{display:block;padding:0 3px 3px;color:var(--muted)}
-.workspace{display:none;margin-top:21px}.workspace.show{display:block}
-.work-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
-.work-top h2{font-size:18px;margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}.tool-btn,.secondary{min-height:40px;cursor:pointer}
-.primary{cursor:pointer}.board{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:start}
-.canvas-wrap{width:100%;aspect-ratio:1;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #0005;touch-action:none;position:relative}
-#paint{display:block;width:100%;height:100%;touch-action:none}
-.sidebar{background:#1d2238;border:1px solid #ffffff16;border-radius:18px;padding:14px}
-.control{margin:0 0 15px}.control label{display:flex;justify-content:space-between;color:#e6e9f7;font-size:13px;margin-bottom:7px}
-input[type=range]{width:100%;accent-color:#ff82b5}
-.colors{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.swatch{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #ffffff55;cursor:pointer}.swatch.active{outline:2px solid white;outline-offset:2px}
-.toolrow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.toolrow button{padding:9px 5px;font-size:12px}
-.sound-note{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 0}
-.import-box{margin-top:14px;background:#1d2238;border:1px solid #ffffff16;border-radius:18px;padding:14px}
-.import-box h3{margin:0 0 8px;font-size:15px}.import-box p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 10px}
-.import-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.file-label{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border-radius:12px;background:linear-gradient(135deg,#3c4665,#29334e);border:1px solid #ffffff24;cursor:pointer}
-.file-label input{display:none}
-footer{color:#929bb9;font-size:11px;text-align:center;margin:23px 0 0}
-@media(max-width:760px){.app{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}.buddies{opacity:.65;right:-24px;transform:scale(.75);transform-origin:right bottom}.hero{padding-right:130px}.board{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.sidebar .colors-box{grid-column:1/-1}.sidebar .tool-box{grid-column:1/-1}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:130px}}
-@media(max-width:420px){header{align-items:flex-start}.top-controls{gap:6px}.top-controls select{max-width:132px;font-size:12px}.hero{padding:20px 112px 18px 17px}.hero p{font-size:13px}.buddies{right:-38px;transform:scale(.65)}.gallery{gap:9px}.thumb{height:110px}.sidebar{padding:11px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header>
-  <div class="brand">
-    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4 24 15 36 15 27 22 30 34 20 27 10 34 13 22 4 15 16 15 20 4Z" fill="white" stroke="#fff" stroke-width="1.5"/><circle cx="20" cy="20" r="3" fill="#ff78ad"/></svg></div>
-    <div><h1>ぬりえアトリエ</h1><small>ひらめきを、カラフルに。</small></div>
-  </div>
-  <div class="top-controls">
-    <select id="bgm" aria-label="BGMを選択">
-      <option value="off">BGM：オフ</option><option value="musicbox">オルゴール</option><option value="march">たのしいマーチ</option><option value="piano">リラックスピアノ</option><option value="adventure">冒険の旅</option><option value="forest">森のそよ風</option><option value="ocean">海のきらめき</option><option value="dream">夢の星空</option><option value="play">わくわく遊園地</option><option value="calm">やさしい午後</option><option value="night">月夜のさんぽ</option>
-    </select>
-    <button class="small-btn" id="mute" aria-label="サウンドのミュート">♪ ON</button>
-  </div>
-</header>
+================================================================================
+PROJECT: SafeBite Prep (miketyson558/safebite-prep)
+================================================================================
 
-<section class="hero">
-  <h2>きょうは何を<br>ぬってみる？</h2>
-  <p>お気に入りの線画を選んで、あなただけの色に仕上げよう。写真から線画を作ることもできます。</p>
-  <button class="primary" id="browse">ぬりえを見つける　↓</button>
-  <div class="buddies" aria-hidden="true"><span class="buddy">🐙</span><span class="buddy">🦊</span><span class="buddy">🌱</span></div>
-</section>
+--- FILE: .github/workflows/android-build.yml ---
+name: Android CI - Test & Build APK/AAB
 
-<div class="section-title"><h2>カテゴリー</h2><span>全20カテゴリー</span></div>
-<nav class="categories" id="categories" aria-label="カテゴリー"></nav>
-<div class="section-title"><h2 id="galleryTitle">ぬりえを選ぼう</h2><span id="countLabel"></span></div>
-<section class="gallery" id="gallery"></section>
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
 
-<section class="workspace" id="workspace">
-  <div class="work-top">
-    <h2 id="drawingTitle">ぬりえ</h2>
-    <div class="actions">
-      <button class="tool-btn" id="undo">↶ もどす</button>
-      <button class="tool-btn" id="clear">消す</button>
-      <button class="tool-btn" id="save">PNG保存</button>
-      <button class="tool-btn" id="close">一覧へ</button>
-    </div>
-  </div>
-  <div class="board">
-    <div class="canvas-wrap"><canvas id="paint" aria-label="塗り絵キャンバス"></canvas></div>
-    <aside class="sidebar">
-      <div class="control">
-        <label for="brushSize"><span>線の太さ</span><span id="sizeValue">18 px</span></label>
-        <input id="brushSize" type="range" min="3" max="70" value="18">
-      </div>
-      <div class="control">
-        <label for="tool"><span>画材</span></label>
-        <select id="tool" style="width:100%">
-          <option value="brush">水彩筆</option><option value="crayon">クレヨン</option><option value="pencil">色鉛筆</option><option value="spray">スプレー</option><option value="fill">バケツ塗り</option>
-        </select>
-      </div>
-      <div class="control colors-box">
-        <label><span>カラー</span><span id="colorName">コーラル</span></label>
-        <div class="colors" id="colors"></div>
-      </div>
-      <div class="control tool-box">
-        <label><span>効果音</span><span id="soundStatus">ON</span></label>
-        <p class="sound-note">画材に合わせた音を、塗っている間だけ再生します。音声は最初のタップ後に有効になります。</p>
-      </div>
-    </aside>
-  </div>
-</section>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-<section class="import-box" id="importBox">
-  <h3>写真を線画に変換</h3>
-  <p>カメラで撮影、またはアルバムから写真を選択できます。画像は端末内で処理され、サーバーへ送信されません。</p>
-  <div class="import-controls">
-    <label class="file-label">写真を選ぶ / 撮影<input id="photo" type="file" accept="image/*" capture="environment"></label>
-    <label style="font-size:12px;color:#e6e9f7">線の強さ <input id="threshold" type="range" min="15" max="120" value="48"></label>
-    <label style="font-size:12px;color:#e6e9f7">ノイズ除去 <input id="denoise" type="range" min="0" max="3" value="1"></label>
-    <label style="font-size:12px;color:#e6e9f7">線の太さ <input id="lineWidth" type="range" min="1" max="4" value="1"></label>
-    <button class="secondary" id="convert" disabled>線画に変換</button>
-  </div>
-</section>
-<footer>試作版 · オリジナルの線画サンプル · ブラウザ内で動作</footer>
-</div>
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-<script>
-"use strict";
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-/* 拡張用データ形式：category ごとに drawings を追加し、各カテゴリー30点まで登録できます。 */
-const CATEGORIES=[
- {id:"animals",name:"動物",emoji:"🐾",drawings:[["まるまるキツネ","fox"],["おさんぽネコ","cat"]]},
- {id:"plants",name:"植物",emoji:"🌿",drawings:[["小さな花束","flower"],["森のきのこ","mushroom"]]},
- {id:"birds",name:"鳥",emoji:"🪶",drawings:[["ことりの歌","bird"],["羽ひろげるクジャク","peacock"]]},
- {id:"sea",name:"海の生き物",emoji:"🐠",drawings:[["なかよしタコ","octopus"],["ゆらゆらクラゲ","jellyfish"]]},
- {id:"vehicles",name:"乗り物",emoji:"🚗",drawings:[["雲のバス","bus"],["月面探査車","rover"]]},
- {id:"landscapes",name:"風景",emoji:"🏞️",drawings:[["山の朝","mountain"],["海辺の灯台","lighthouse"]]},
- {id:"heroes",name:"ヒーロー",emoji:"🦸",drawings:[["星のレスキュー隊","hero"],["風のガーディアン","guardian"]]},
- {id:"aliens",name:"宇宙人",emoji:"👽",drawings:[["まんまる宇宙人","alien"],["月から来た友だち","moonpal"]]},
- {id:"history",name:"歴史上の人物",emoji:"🏺",drawings:[["古代の探検家","explorer"],["星を見つめる学者","scholar"]]},
- {id:"buildings",name:"建築物",emoji:"🏰",drawings:[["丘の上のお城","castle"],["まちの時計台","clocktower"]]},
- {id:"fairytale",name:"おとぎ話の人物",emoji:"🧚",drawings:[["森の小さな魔法使い","wizard"],["花のフェアリー","fairy"]]},
- {id:"dinosaurs",name:"恐竜・古生物",emoji:"🦕",drawings:[["おだやかステゴサウルス","stego"],["空飛ぶ翼竜","pterosaur"]]},
- {id:"insects",name:"昆虫",emoji:"🦋",drawings:[["ひらひら蝶々","butterfly"],["てんとう虫の散歩","ladybug"]]},
- {id:"food",name:"スイーツ・食べ物",emoji:"🍰",drawings:[["いちごのケーキ","cake"],["おやつのドーナツ","donut"]]},
- {id:"fantasy",name:"ファンタジー生物",emoji:"🐉",drawings:[["星を守る小竜","dragon"],["雲のユニコーン","unicorn"]]},
- {id:"space",name:"宇宙・惑星",emoji:"🪐",drawings:[["わっかの惑星","planet"],["宇宙ステーション","station"]]},
- {id:"robots",name:"ロボット・メカ",emoji:"🤖",drawings:[["お手伝いロボ","robot"],["未来の小型メカ","mech"]]},
- {id:"sports",name:"スポーツ",emoji:"⚽",drawings:[["ゴールをねらう","soccer"],["空へジャンプ","basketball"]]},
- {id:"music",name:"楽器・音楽",emoji:"🎵",drawings:[["星のトランペット","trumpet"],["森のバイオリン","violin"]]},
- {id:"events",name:"季節のイベント",emoji:"🎃",drawings:[["秋のおばけランタン","lantern"],["冬の雪だるま","snowman"]]}
-];
+      - name: Run Unit Tests
+        run: ./gradlew testDebugUnitTest
 
-const drawings={
-fox:`<path d="M28 45 34 14 51 30Q64 25 76 30L94 14 99 46Q106 58 99 72 91 89 64 90 38 88 29 72 22 60 28 45Z"/><path d="M38 49Q50 41 62 51Q75 41 89 49L84 65Q76 75 64 74 51 75 43 65Z"/><path d="M51 58h1m23 0h1M59 67q5 5 10 0"/><path d="M35 77q-18 2-13 18 20 7 31-2"/><path d="M39 34 36 24m52 10 3-10"/>`,
-cat:`<path d="M31 43 30 15 50 31Q64 25 77 31L96 15 96 44Q104 55 99 70 92 91 64 91 36 90 28 70 24 55 31 43Z"/><path d="M39 52q9-7 18 0m13 0q9-7 18 0"/><path d="M60 63q4-4 8 0l-4 5Z"/><path d="M64 68q-6 8-12 2m12-2q6 8 12 2"/><path d="M43 65 20 61m24 10-24 6m47-12 24-4m-24 10 24 6"/><path d="M42 33 40 23m42 10 3-10"/>`,
-flower:`<path d="M64 52v48m0-22q-26-21-30 4 19 9 30-4m0-10q24-23 31 1-18 12-31-1"/><circle cx="64" cy="34" r="11"/><ellipse cx="64" cy="17" rx="9" ry="13"/><ellipse cx="81" cy="27" rx="9" ry="13" transform="rotate(60 81 27)"/><ellipse cx="80" cy="45" rx="9" ry="13" transform="rotate(120 80 45)"/><ellipse cx="47" cy="45" rx="9" ry="13" transform="rotate(60 47 45)"/><ellipse cx="47" cy="27" rx="9" ry="13" transform="rotate(120 47 27)"/>`,
-mushroom:`<path d="M24 51Q28 22 64 19 99 20 104 51Z"/><path d="M50 51 45 91Q64 99 83 91L78 51Z"/><path d="M38 43q5-6 10 0m17-12q5-6 10 0m9 11q5-6 10 0"/><path d="M53 66q11 8 22 0"/>`,
-bird:`<path d="M29 58Q34 32 62 31 87 31 96 52L108 44 101 63Q95 81 72 84L62 98 55 83Q34 79 29 58Z"/><path d="M48 55q19-23 36 2-17 21-36-2Z"/><circle cx="78" cy="48" r="2.5"/><path d="m96 54 17 4-16 7m-45 17-8 15m25-12 5 12"/>`,
-peacock:`<path d="M62 69Q32 58 29 32 50 34 63 57 64 30 79 20 91 45 72 62 97 45 111 51 104 72 72 76"/><path d="M60 53Q51 79 61 97L76 97Q85 75 70 53Z"/><circle cx="64" cy="45" r="4"/><circle cx="45" cy="40" r="5"/><circle cx="81" cy="32" r="5"/><circle cx="102" cy="56" r="5"/><path d="M63 96v7m12-7v7m-15 0h8m4 0h8"/>`,
-octopus:`<path d="M34 55Q34 23 64 22 94 22 94 55 94 71 80 76H48Q34 71 34 55Z"/><path d="M42 74Q24 82 27 101 42 107 50 82m7-5q-12 14-4 28 14 4 17-15m9-12q-3 18 12 23 12-7 1-27m4-6q20 1 20 18-9 12-25 1"/><circle cx="54" cy="52" r="3"/><circle cx="74" cy="52" r="3"/><path d="M57 63q7 6 14 0"/>`,
-jellyfish:`<path d="M28 53Q30 22 64 20 98 22 100 53 95 72 64 72 34 72 28 53Z"/><path d="M39 69q-12 15 1 31 10-5 7-17m10-10q-9 19 2 30 11-7 7-20m9-9q1 18 13 24 9-10-1-23m10-5q14 11 7 25-12 3-15-15"/><circle cx="51" cy="48" r="2.7"/><circle cx="75" cy="48" r="2.7"/><path d="M57 58q7 5 14 0"/>`,
-bus:`<path d="M21 39Q21 28 34 28H94Q108 28 108 42V81H21Z"/><path d="M31 39h22v22H31Zm30 0h35v22H61Z"/><path d="M29 69h70"/><circle cx="39" cy="83" r="9"/><circle cx="89" cy="83" r="9"/><path d="M38 28q8-15 27-15t27 15"/>`,
-rover:`<path d="m25 64 10-24h45l16 24v16H25Z"/><path d="M41 40V26h27l12 14m-33 0 9-14"/><circle cx="40" cy="80" r="11"/><circle cx="82" cy="80" r="11"/><path d="M61 64v16m-27-8h53M69 26l19-13m-2 0h7"/>`,
-mountain:`<path d="m12 91 35-54 17 25 18-42 34 71Z"/><path d="m40 54 7-17 10 15-7-2-5 5m18 7 14-22 11 24-9-5-6 6"/><path d="M21 91q15-14 30 0 16-14 31 0 15-14 31 0"/><circle cx="31" cy="27" r="9"/>`,
-lighthouse:`<path d="m46 91 8-54h23l8 54Z"/><path d="M49 49H82m-27-12V24h22v13m-26-5h30"/><path d="m54 28-20-10m45 10 20-10"/><path d="M31 91q12-9 24 0 12-9 24 0 12-9 24 0"/><path d="M58 60h14m-17 13h20"/>`,
-hero:`<path d="M45 46q0-25 20-25t20 25l11 48H35Z"/><path d="M42 51 19 41 14 62l29 15m45-26 23-10 5 21-29 15"/><path d="M51 37q14-12 28 0M56 48h1m16 0h1m-12 9 5 2m-27 35 0 9m32-9 0 9"/><path d="m35 63-14 5m68-5 14 5"/>`,
-guardian:`<path d="M64 16 96 31v28Q92 83 64 99 36 83 32 59V31Z"/><path d="m64 28 20 10v20q-4 18-20 28-16-10-20-28V38Z"/><path d="m52 57 8 8 17-19"/><path d="M24 46 13 59l11 13m80-26 11 13-11 13"/>`,
-alien:`<path d="M28 58Q28 24 64 21 100 24 100 58 99 82 64 87 30 82 28 58Z"/><ellipse cx="48" cy="53" rx="12" ry="17"/><ellipse cx="80" cy="53" rx="12" ry="17"/><path d="M57 70q7 7 14 0m-7-49V12m-7 5q7-8 14 0"/><path d="M32 91q12-9 24 0m16 0q12-9 24 0"/>`,
-moonpal:`<path d="M83 18Q47 20 47 54t36 38Q40 102 25 68 9 34 39 17q21-12 44 1Z"/><circle cx="62" cy="51" r="2"/><circle cx="76" cy="61" r="2"/><path d="M57 72q9 8 18 0"/><path d="M35 86q-8 7-8 15m23-12-1 12"/>`,
-explorer:`<path d="M39 47q0-26 25-26t25 26v44H39Z"/><path d="M28 43q36-22 73 0l-9 8H37Z"/><path d="M49 53q7-5 14 0m10 0q7-5 14 0m-23 14q8 8 16 0"/><path d="m47 91-12 14m38-14 12 14"/><path d="m46 59-13 5m45-5 13 5"/>`,
-scholar:`<path d="M42 48q0-25 22-25t22 25v42H42Z"/><path d="m29 37 35-17 35 17-35 16Z"/><path d="M51 49q6-5 12 0m10 0q6-5 12 0m-25 15q9 7 18 0"/><circle cx="64" cy="72" r="8"/><path d="m43 89-8 14m48-14 8 14"/>`,
-castle:`<path d="M20 93V43h21V28l12 10 11-10 11 10 12-10v15h21v50Z"/><path d="M20 44h84M42 93V68q0-12 12-12t12 12v25m15-38V45m12 10V45M30 56V45"/><path d="M14 44V29h15v15m58 0V29h15v15"/><path d="M58 93V79h13v14"/>`,
-clocktower:`<path d="M34 95V49h60v46Z"/><path d="M41 49V25h46v24L64 12Z"/><circle cx="64" cy="39" r="10"/><path d="M64 32v8l6 3m-26 15h12v13H44Zm28 0h12v13H72Z"/><path d="M54 95V78h20v17"/>`,
-wizard:`<path d="M36 49q0-27 28-27t28 27v42H36Z"/><path d="m27 42 36-30 37 30Q64 35 27 42Z"/><path d="M47 53q7-6 14 0m11 0q7-6 14 0m-27 15q9 9 18 0"/><path d="m49 91-12 13m39-13 12 13"/><path d="m95 60 12-10 5 6-13 9"/>`,
-fairy:`<circle cx="64" cy="43" r="19"/><path d="M48 36q16-18 32 0M56 45h1m14 0h1m-8 8q5 4 10 0"/><path d="m53 61-9 34h40l-10-34Z"/><path d="M44 69Q17 45 20 75q8 13 24 8m32-14q27-24 24 6-8 13-24 8"/><path d="m64 25 3-14m-7 10-10-8m20 8 10-8"/>`,
-stego:`<path d="M24 77Q20 53 39 44l11-21 12 18 12-25 13 28 13-18 8 24q10 25-10 37H42Q26 87 24 77Z"/><path d="m39 45 11-22 12 18 12-25 13 28 13-18 8 24"/><circle cx="81" cy="54" r="2.5"/><path d="M43 87v13m39-13v13M24 67 12 58m10 18L10 72m77 12q12 12 23 5"/>`,
-pterosaur:`<path d="M62 53Q43 29 15 24q14 30 36 44L29 82q22 4 35-18 13 22 36 18L77 68q22-14 32-44-29 5-47 29Z"/><path d="m61 51 9-17 6 7m-13 12 19-7"/><circle cx="68" cy="46" r="2"/>`,
-butterfly:`<path d="M62 58Q41 27 19 33 15 58 45 66 15 74 24 94 48 98 63 66"/><path d="M66 58Q87 27 109 33q4 25-26 33 30 8 21 28-24 4-39-28"/><path d="M64 40v47m-4-43q-15-20-24-16m32 16q15-20 24-16"/><circle cx="47" cy="49" r="3"/><circle cx="83" cy="49" r="3"/>`,
-ladybug:`<ellipse cx="64" cy="64" rx="34" ry="30"/><path d="M64 35v58m-31-24q-15 10-17 24m79-24q15 10 17 24"/><path d="M52 38q-4-20-17-19m41 19q4-20 17-19"/><circle cx="45" cy="56" r="5"/><circle cx="82" cy="51" r="5"/><circle cx="46" cy="77" r="5"/><circle cx="81" cy="78" r="5"/><path d="M47 39q17-12 34 0"/>`,
-cake:`<path d="M24 57h80v34H24Z"/><path d="M24 57q10-14 20 0 10-14 20 0 10-14 20 0 10-14 20 0"/><path d="M34 45q-7-15 7-18 11 4 5 17m20 0q-7-15 7-18 11 4 5 17"/><path d="M22 92q42 12 84 0"/><circle cx="64" cy="28" r="4"/>`,
-donut:`<path d="M64 19Q99 19 102 52q3 36-35 43Q29 97 25 65 21 28 64 19Z"/><path d="M65 43q15-1 15 13t-16 15q-14 0-14-14t15-14Z"/><path d="M36 43q6-9 13-5m25-7q8 1 10 8m-6 46q8-1 13-8"/><path d="m37 66 6 3m39-23 5 4m-37 33 4-5"/>`,
-dragon:`<path d="M28 70Q28 44 55 43l9-25 14 17 22-9-10 28q18 20-4 33-24 15-45 0-13-7-13-17Z"/><path d="M54 45 39 25l22 9m20-1 13-18 3 22"/><path d="m80 55 16 10-18 1"/><circle cx="79" cy="47" r="2.5"/><path d="M49 79q-10 14-25 8m44 7-2 9m18-12 6 9"/>`,
-unicorn:`<path d="M34 54Q34 30 61 29 91 29 95 56l-5 31H40Z"/><path d="m55 31 9-24 10 23"/><path d="M41 39 25 25l5 27m55-8 12 19-9 18"/><path d="M49 55q7-6 14 0m10 0q7-6 14 0m-25 14q8 8 16 0"/><path d="M43 87q-12 10-23 1m52 1q12 10 23 1"/>`,
-planet:`<circle cx="64" cy="57" r="32"/><ellipse cx="64" cy="57" rx="53" ry="16" transform="rotate(-20 64 57)"/><path d="M50 48q8-10 17 0m7 18q7-8 14 0M46 70q8 4 14-2"/><circle cx="53" cy="53" r="2"/>`,
-station:`<path d="M53 46h22v36H53Z"/><path d="M28 48h20v31H28Zm48 0h20v31H76Z"/><path d="M34 53h8v21h-8Zm48 0h8v21h-8Z"/><path d="M64 46V29m-9 0h18M53 62H28m67 0H75M64 82v14m-9 0h18"/><circle cx="64" cy="61" r="6"/>`,
-robot:`<rect x="37" y="34" width="54" height="44" rx="12"/><path d="M64 34V22m-8 0h16m-35 26H23v20h14m54-20h14v20H91M48 78v17m32-17v17m-36 0h12m12 0h12"/><circle cx="53" cy="53" r="4"/><circle cx="75" cy="53" r="4"/><path d="M54 67q10 8 20 0"/>`,
-mech:`<path d="m42 34 22-15 22 15v38L64 87 42 72Z"/><path d="M42 45H25v25h17m44-25h17v25H86M52 87l-8 14m32-14 8 14"/><path d="m53 40 11-8 11 8v19L64 68 53 59Z"/><circle cx="64" cy="51" r="4"/><path d="M64 19V9m-7 4h14"/>`,
-soccer:`<circle cx="64" cy="59" r="32"/><path d="m64 43 12 9-5 14H57l-5-14Zm0-19-7 19m26-10-7 13m18 22-23-2m-26 0 18-2m-19-18 11 13m27 34 3 11m-35-11-3 11"/><path d="M45 97h12m14 0h12"/>`,
-basketball:`<circle cx="64" cy="46" r="25"/><path d="M40 46h48M64 21v50M47 28q17 18 34 36M81 28Q64 46 47 64"/><path d="M31 80h66m-53 0v18m40-18v18m-51 0h22m18 0h22"/>`,
-trumpet:`<path d="M27 57h43l32-16v40L70 65H27Z"/><path d="M70 57v8m-26-8v8m-8-8v8m66-24v40"/><circle cx="40" cy="54" r="3"/><path d="M104 41q13 20 0 40"/>`,
-violin:`<path d="M57 27q-14 10-3 23-14 12-2 24-12 12 4 22 11 7 18-3 10-12-1-22 12-13 0-24 11-13-3-21-8-4-13 1Z"/><path d="M64 22v73m-6-52 13 1m-14 24 14 1m-8-52 3-8 4 8"/><path d="m26 16 73 89"/>`,
-lantern:`<path d="M43 38h42l8 48H35Z"/><path d="M48 38V26h32v12M43 26q21-19 42 0m-21 0V12"/><path d="M49 56q15-14 30 0v17q-15 13-30 0Z"/><path d="M64 57q-10 11 0 16 10-5 0-16Z"/>`,
-snowman:`<circle cx="64" cy="70" r="25"/><circle cx="64" cy="35" r="18"/><path d="M49 19h30l-4-12H54Z"/><circle cx="58" cy="33" r="2"/><circle cx="70" cy="33" r="2"/><path d="m64 37 13 4-13 4m-7 0q7 7 14 0m-50 20 21 8m69-8-21 8m-24 20v10m18-10v10"/><path d="M45 67h38"/>`
-};
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
 
-function svgFor(key){
- const inner=drawings[key]||drawings.fox;
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" fill="none" stroke="#242333" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect width="128" height="112" fill="white" stroke="none"/>${inner}</svg>`;
+      - name: Build Release AAB (Unsigned for Play Console / Signing)
+        run: ./gradlew bundleRelease
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SafeBitePrep-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Release AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SafeBitePrep-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
+
+--- FILE: settings.gradle.kts ---
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
-const $=s=>document.querySelector(s), gallery=$("#gallery"), categoryNav=$("#categories");
-let currentCategory=CATEGORIES[0], currentDrawing=null, selectedColor="#ff6b77", colorLabel="コーラル";
-const colorList=[["#ff6b77","コーラル"],["#ffad4d","オレンジ"],["#ffd84d","ひまわり"],["#91d75b","若葉"],["#42cda5","ミント"],["#54c9ed","空色"],["#6687ff","ブルー"],["#9a73f5","すみれ"],["#ed75d1","ピンク"],["#8c5a44","ブラウン"],["#38435d","ネイビー"],["#25252d","ブラック"],["#ffffff","ホワイト"],["#f2c8a0","肌色"],["#a7b4c7","シルバー"],["#f7a8b8","さくら"]];
-function renderCategories(){
- categoryNav.innerHTML="";
- CATEGORIES.forEach(cat=>{
-  const b=document.createElement("button");b.className="cat"+(cat===currentCategory?" active":"");
-  b.textContent=cat.emoji+" "+cat.name;b.onclick=()=>{currentCategory=cat;renderCategories();renderGallery()};
-  categoryNav.appendChild(b);
- });
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
-function renderGallery(){
- $("#galleryTitle").textContent=currentCategory.emoji+" "+currentCategory.name;
- $("#countLabel").textContent=`試作サンプル ${currentCategory.drawings.length}点`;
- gallery.innerHTML="";
- currentCategory.drawings.forEach(([name,key])=>{
-  const card=document.createElement("button");card.className="card";
-  card.innerHTML=`<div class="thumb">${svgFor(key)}</div><b>${name}</b><small>${currentCategory.name}</small>`;
-  card.onclick=()=>openDrawing(name,svgFor(key));gallery.appendChild(card);
- });
-}
-renderCategories();renderGallery();
+rootProject.name = "SafeBitePrep"
+include(":app")
 
-const canvas=$("#paint"),ctx=canvas.getContext("2d",{willReadFrequently:true});
-const lineCanvas=document.createElement("canvas"),lineCtx=lineCanvas.getContext("2d");
-let history=[], drawing=false, lastPoint=null, activePointer=null, photoImage=null;
-function setupCanvas(){
- const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,3);
- const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
- if(canvas.width!==w||canvas.height!==h){
-  canvas.width=w;canvas.height=h;
-  if(currentDrawing){redrawBase();} else {ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);}
- }
-}
-function drawSvgToBase(svg){
- return new Promise(resolve=>{
-  const img=new Image();img.onload=()=>{
-   lineCanvas.width=canvas.width;lineCanvas.height=canvas.height;
-   lineCtx.fillStyle="#fff";lineCtx.fillRect(0,0,lineCanvas.width,lineCanvas.height);
-   lineCtx.drawImage(img,0,0,lineCanvas.width,lineCanvas.height);
-   redrawBase();resolve();
-  };img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
- });
-}
-function redrawBase(){
- if(!lineCanvas.width)return;
- ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.drawImage(lineCanvas,0,0);
-}
-function openDrawing(name,svg){
- currentDrawing={name,svg};history=[];$("#drawingTitle").textContent=name;
- $("#workspace").classList.add("show");
- $("#workspace").scrollIntoView({behavior:"smooth",block:"start"});
- requestAnimationFrame(()=>{setupCanvas();drawSvgToBase(svg)});
-}
-window.addEventListener("resize",()=>{if($("#workspace").classList.contains("show"))setupCanvas()});
-$("#close").onclick=()=>{$("#workspace").classList.remove("show");currentDrawing=null};
-$("#browse").onclick=()=>$("#categories").scrollIntoView({behavior:"smooth",block:"start"});
-$("#brushSize").oninput=e=>$("#sizeValue").textContent=e.target.value+" px";
+--- FILE: gradle.properties ---
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+android.useAndroidX=true
+kotlin.code.style=official
+android.nonTransitiveRClass=true
 
-function pushHistory(){
- try{history.push(ctx.getImageData(0,0,canvas.width,canvas.height));if(history.length>20)history.shift()}catch(_){}
-}
-$("#undo").onclick=()=>{const snap=history.pop();if(snap)ctx.putImageData(snap,0,0)};
-$("#clear").onclick=()=>{if(currentDrawing){pushHistory();redrawBase()}};
-$("#save").onclick=()=>{
- const link=document.createElement("a");link.download="nurie-art.png";link.href=canvas.toDataURL("image/png");link.click();
-};
-
-const colorBox=$("#colors");
-colorList.forEach(([color,label],i)=>{
- const b=document.createElement("button");b.className="swatch"+(i===0?" active":"");b.style.background=color;b.title=label;b.setAttribute("aria-label",label);
- b.onclick=()=>{document.querySelectorAll(".swatch").forEach(s=>s.classList.remove("active"));b.classList.add("active");selectedColor=color;colorLabel=label;$("#colorName").textContent=label};
- colorBox.appendChild(b);
-});
-
-function pointFromEvent(e){
- const r=canvas.getBoundingClientRect();
- return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
-}
-function drawSegment(a,b){
- const size=Number($("#brushSize").value)*(canvas.width/canvas.clientWidth);
- ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=selectedColor;ctx.fillStyle=selectedColor;
- const tool=$("#tool").value;
- if(tool==="spray"){
-  const radius=size*1.5,n=24;
-  for(let i=0;i<n;i++){const ang=Math.random()*Math.PI*2,rad=Math.random()*radius;ctx.globalAlpha=.42;ctx.beginPath();ctx.arc(b.x+Math.cos(ang)*rad,b.y+Math.sin(ang)*rad,Math.max(1,size*.055),0,Math.PI*2);ctx.fill()}
- }else{
-  ctx.globalAlpha=tool==="brush"?.74:tool==="crayon"?.75:1;
-  ctx.lineWidth=tool==="pencil"?Math.max(1,size*.42):size;
-  if(tool==="crayon"){ctx.setLineDash([size*.24,size*.12]);ctx.lineWidth=size*.8}
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  if(tool==="crayon")ctx.setLineDash([]);
- }
- ctx.restore();
-}
-canvas.addEventListener("pointerdown",e=>{
- e.preventDefault();unlockAudio();
- if(e.pointerType==="touch"&&activePointer!==null)return;
- activePointer=e.pointerId;canvas.setPointerCapture(e.pointerId);
- const p=pointFromEvent(e);
- if($("#tool").value==="fill"){pushHistory();floodFill(Math.round(p.x),Math.round(p.y),selectedColor);playToolSound("fill");activePointer=null;return}
- pushHistory();drawing=true;lastPoint=p;drawSegment(p,p);playToolSound($("#tool").value);
-});
-canvas.addEventListener("pointermove",e=>{
- if(!drawing||e.pointerId!==activePointer)return;e.preventDefault();
- const p=pointFromEvent(e);drawSegment(lastPoint,p);lastPoint=p;
-});
-function stopDraw(e){if(e&&activePointer!==null&&e.pointerId!==activePointer)return;drawing=false;lastPoint=null;activePointer=null;stopToolSound()}
-canvas.addEventListener("pointerup",stopDraw);canvas.addEventListener("pointercancel",stopDraw);canvas.addEventListener("lostpointercapture",stopDraw);
-
-function parseColor(hex){const n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255,255]}
-function floodFill(startX,startY,hex){
- const w=canvas.width,h=canvas.height;if(startX<0||startY<0||startX>=w||startY>=h)return;
- const image=ctx.getImageData(0,0,w,h),d=image.data,idx=(startY*w+startX)*4;
- const target=[d[idx],d[idx+1],d[idx+2],d[idx+3]],fill=parseColor(hex);
- if(target[0]<245&&target[1]<245&&target[2]<245)return;
- const tolerance=46;
- const close=(i)=>Math.abs(d[i]-target[0])<=tolerance&&Math.abs(d[i+1]-target[1])<=tolerance&&Math.abs(d[i+2]-target[2])<=tolerance;
- const stack=[startY*w+startX],seen=new Uint8Array(w*h);let count=0;
- while(stack.length&&count<w*h){
-  const p=stack.pop();if(p<0||p>=w*h||seen[p])continue;seen[p]=1;count++;
-  const i=p*4;if(!close(i))continue;
-  d[i]=fill[0];d[i+1]=fill[1];d[i+2]=fill[2];d[i+3]=255;
-  const x=p%w,y=(p/w)|0;
-  if(x)stack.push(p-1);if(x<w-1)stack.push(p+1);if(y)stack.push(p-w);if(y<h-1)stack.push(p+w);
- }
- ctx.putImageData(image,0,0);
+--- FILE: app/build.gradle.kts ---
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
-let audioCtx=null, master=null, muted=false,bgmTimer=null,bgmStep=0,activeSound=null;
-function unlockAudio(){
- if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=muted?0:.25;master.connect(audioCtx.destination)}
- if(audioCtx.state==="suspended")audioCtx.resume();
+android {
+    namespace = "com.safebite.prep"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.safebite.prep"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // 開発用AdMobテスト広告ID（本番公開時は公開担当者が本番IDへ差し替え）
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
-function tone(freq,duration=.18,type="sine",volume=.16,when=0){
- if(!audioCtx||muted)return;
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime+when;
- osc.type=type;osc.frequency.setValueAtTime(freq,t);
- gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
- osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+duration+.03);
+
+dependencies {
+    val composeBom = platform("androidx.compose:compose-bom:2024.10.01")
+    implementation(composeBom)
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // オフラインQRコード生成（Apache 2.0ライセンス）
+    implementation("com.google.zxing:core:3.5.3")
+
+    // Google AdMob SDK
+    implementation("com.google.android.gms:play-services-ads:23.5.0")
+
+    // 単体テスト
+    testImplementation("junit:junit:4.13.2")
 }
-const tunes={
- musicbox:[523,659,784,659,587,698,880,698],
- march:[392,392,523,440,392,523,587,523],
- piano:[262,330,392,330,294,349,440,349],
- adventure:[392,494,587,659,587,494,440,494],
- forest:[523,587,659,587,523,440,392,440],
- ocean:[330,392,494,523,494,392,349,392],
- dream:[440,523,659,784,659,523,494,523],
- play:[523,659,784,659,698,880,1046,880],
- calm:[349,440,523,440,392,494,587,494],
- night:[294,349,440,523,440,349,330,392]
-};
-function startBgm(){
- clearInterval(bgmTimer);bgmStep=0;const name=$("#bgm").value;if(name==="off"||muted)return;
- unlockAudio();const seq=tunes[name];if(!seq)return;
- const play=()=>{const f=seq[bgmStep++%seq.length];tone(f,.48,"sine",.07);tone(f/2,.62,"triangle",.035,.02)};
- play();bgmTimer=setInterval(play,540);
+
+--- FILE: app/src/main/AndroidManifest.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- AdMobおよびストアリンク用（オフライン学習・早見表・QR生成は通信不要） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SafeBitePrep">
+
+        <!-- Google AdMob 公式テストApp ID（本番公開時は公開担当者が本番App IDへ差し替え） -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
+
+        <!-- 画像シェア用 FileProvider -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.SafeBitePrep">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+--- FILE: app/src/main/res/xml/file_paths.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared_images" path="shared_images/" />
+</paths>
+
+--- FILE: app/src/main/res/values/strings.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeBite Prep</string>
+    <string name="app_subtitle">Food Safety &amp; Handler Practice</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_guide">Temp Guide</string>
+    <string name="nav_share">Share</string>
+    <string name="readiness_label">Exam Readiness</string>
+    <string name="mode_quick">Quick 5 Practice</string>
+    <string name="mode_mock">Mock Exam (10 Qs)</string>
+    <string name="mode_review">Weakness Review</string>
+    <string name="start_session">Start</string>
+    <string name="next_question">Next</string>
+    <string name="finish_session">See Results</string>
+    <string name="share_score_image">Share Score Card</string>
+    <string name="share_app_link">Share App Link</string>
+    <string name="qr_dev_notice">Dev Preview QR (Play Store URL)</string>
+    <string name="temp_danger_zone">Danger Zone: 41°F–135°F (5°C–57°C)</string>
+    <string name="temp_poultry">Poultry / Stuffed / Reheat: 165°F (74°C)</string>
+    <string name="temp_ground">Ground Meat: 155°F (68°C)</string>
+    <string name="temp_fish_beef">Whole Beef / Pork / Seafood: 145°F (63°C)</string>
+    <string name="ad_placeholder">AdMob Banner Slot (Test Mode)</string>
+</resources>
+
+--- FILE: app/src/main/res/values-ja/strings.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">食品衛生・フードセーフティ対策</string>
+    <string name="app_subtitle">米国FDA・飲食店衛生管理 練習問題＆早見表</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_guide">温度早見表</string>
+    <string name="nav_share">共有・QR</string>
+    <string name="readiness_label">合格到達度</string>
+    <string name="mode_quick">クイック5問練習</string>
+    <string name="mode_mock">模擬テスト（10問）</string>
+    <string name="mode_review">苦手問題だけ復習</string>
+    <string name="start_session">開始する</string>
+    <string name="next_question">次の問題へ</string>
+    <string name="finish_session">結果を見る</string>
+    <string name="share_score_image">スコア画像をシェア</string>
+    <string name="share_app_link">アプリURLをシェア</string>
+    <string name="qr_dev_notice">開発用QR表示（公開後に正式Play URLへ切替）</string>
+    <string name="temp_danger_zone">危険温度帯：41°F〜135°F（5℃〜57℃）</string>
+    <string name="temp_poultry">鶏肉・詰め物・再加熱：165°F（74℃）</string>
+    <string name="temp_ground">ひき肉：155°F（68℃）</string>
+    <string name="temp_fish_beef">牛肉・豚肉・魚介類：145°F（63℃）</string>
+    <string name="ad_placeholder">AdMob バナー枠（テスト表示）</string>
+</resources>
+
+--- FILE: app/src/main/res/values-es/strings.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SafeBite Prep</string>
+    <string name="app_subtitle">Práctica de Seguridad Alimentaria</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_guide">Temperaturas</string>
+    <string name="nav_share">Compartir</string>
+    <string name="readiness_label">Preparación para el Examen</string>
+    <string name="mode_quick">Práctica Rápida (5)</string>
+    <string name="mode_mock">Simulacro (10 Preg.)</string>
+    <string name="mode_review">Repasar Errores</string>
+    <string name="start_session">Comenzar</string>
+    <string name="next_question">Siguiente</string>
+    <string name="finish_session">Ver Resultados</string>
+    <string name="share_score_image">Compartir Puntuación</string>
+    <string name="share_app_link">Compartir Enlace</string>
+    <string name="qr_dev_notice">QR de prueba (URL de Google Play)</string>
+    <string name="temp_danger_zone">Zona de Peligro: 41°F–135°F (5°C–57°C)</string>
+    <string name="temp_poultry">Aves / Rellenos / Recalentar: 165°F (74°C)</string>
+    <string name="temp_ground">Carne Molida: 155°F (68°C)</string>
+    <string name="temp_fish_beef">Res / Cerdo / Mariscos: 145°F (63°C)</string>
+    <string name="ad_placeholder">Espacio Banner AdMob (Modo Prueba)</string>
+</resources>
+
+--- FILE: app/src/main/java/com/safebite/prep/data/UserPrefsManager.kt ---
+package com.safebite.prep.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+private val Context.dataStore by preferencesDataStore(name = "safebite_prefs")
+
+data class UserPrefsState(
+    val answeredCount: Int = 0,
+    val correctCount: Int = 0,
+    val weakQuestionIds: Set<String> = emptySet(),
+    val darkMode: Boolean = false,
+    val useCelsius: Boolean = false,
+    val languageCode: String = "en",
+    val completedSessions: Int = 0
+)
+
+class UserPrefsManager(private val context: Context) {
+    private object Keys {
+        val ANSWERED = intPreferencesKey("answered_count")
+        val CORRECT = intPreferencesKey("correct_count")
+        val WEAK_IDS = stringSetPreferencesKey("weak_question_ids")
+        val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val USE_CELSIUS = booleanPreferencesKey("use_celsius")
+        val LANG_CODE = stringPreferencesKey("language_code")
+        val SESSIONS = intPreferencesKey("completed_sessions")
+    }
+
+    val stateFlow: Flow<UserPrefsState> = context.dataStore.data.map { prefs ->
+        UserPrefsState(
+            answeredCount = prefs[Keys.ANSWERED] ?: 0,
+            correctCount = prefs[Keys.CORRECT] ?: 0,
+            weakQuestionIds = prefs[Keys.WEAK_IDS] ?: emptySet(),
+            darkMode = prefs[Keys.DARK_MODE] ?: false,
+            useCelsius = prefs[Keys.USE_CELSIUS] ?: false,
+            languageCode = prefs[Keys.LANG_CODE] ?: "en",
+            completedSessions = prefs[Keys.SESSIONS] ?: 0
+        )
+    }
+
+    suspend fun recordAnswer(questionId: String, isCorrect: Boolean) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.ANSWERED] = (prefs[Keys.ANSWERED] ?: 0) + 1
+            if (isCorrect) {
+                prefs[Keys.CORRECT] = (prefs[Keys.CORRECT] ?: 0) + 1
+                prefs[Keys.WEAK_IDS] = (prefs[Keys.WEAK_IDS] ?: emptySet()) - questionId
+            } else {
+                prefs[Keys.WEAK_IDS] = (prefs[Keys.WEAK_IDS] ?: emptySet()) + questionId
+            }
+        }
+    }
+
+    suspend fun incrementSession() {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.SESSIONS] = (prefs[Keys.SESSIONS] ?: 0) + 1
+        }
+    }
+
+    suspend fun setLanguage(code: String) {
+        context.dataStore.edit { it[Keys.LANG_CODE] = code }
+    }
+
+    suspend fun setDarkMode(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.DARK_MODE] = enabled }
+    }
+
+    suspend fun setUseCelsius(celsius: Boolean) {
+        context.dataStore.edit { it[Keys.USE_CELSIUS] = celsius }
+    }
 }
-$("#bgm").onchange=()=>{unlockAudio();startBgm()};
-$("#mute").onclick=()=>{unlockAudio();muted=!muted;master.gain.setTargetAtTime(muted?0:.25,audioCtx.currentTime,.04);$("#mute").textContent=muted?"♪ OFF":"♪ ON";$("#soundStatus").textContent=muted?"OFF":"ON";if(muted)clearInterval(bgmTimer);else startBgm()};
-let soundLoop=null,soundNoise=null;
-function playToolSound(kind){
- if(muted||!audioCtx)return;
- stopToolSound();
- if(kind==="fill"){tone(660,.13,"sine",.09);tone(880,.18,"sine",.06,.06);return}
- if(kind==="spray"){
-  const n=audioCtx.createBufferSource(),buf=audioCtx.createBuffer(1,audioCtx.sampleRate*.25,audioCtx.sampleRate),data=buf.getChannelData(0);
-  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.25;
-  n.buffer=buf;const f=audioCtx.createBiquadFilter();f.type="highpass";f.frequency.value=900;
-  const g=audioCtx.createGain();g.gain.value=.045;n.connect(f);f.connect(g);g.connect(master);n.start();soundNoise=n;return;
- }
- const freq=kind==="pencil"?105:kind==="crayon"?75:180;
- soundLoop=setInterval(()=>{if(!audioCtx||muted)return;tone(freq+Math.random()*55,.055,"sawtooth",kind==="brush"?.018:.025)},90);
+
+--- FILE: app/src/main/java/com/safebite/prep/data/QuestionRepository.kt ---
+package com.safebite.prep.data
+
+data class LocalizedText(
+    val en: String,
+    val ja: String,
+    val es: String
+) {
+    fun byLang(lang: String): String = when (lang) {
+        "ja" -> ja
+        "es" -> es
+        else -> en
+    }
 }
-function stopToolSound(){if(soundLoop){clearInterval(soundLoop);soundLoop=null}if(soundNoise){try{soundNoise.stop()}catch(_){}soundNoise=null}}
-$("#photo").onchange=e=>{
- const file=e.target.files&&e.target.files[0];if(!file)return;
- const url=URL.createObjectURL(file),img=new Image();
- img.onload=()=>{photoImage=img;$("#convert").disabled=false;URL.revokeObjectURL(url)};
- img.onerror=()=>{URL.revokeObjectURL(url);alert("画像を読み込めませんでした。別の画像を選んでください。"};
- img.src=url;
-};
-$("#convert").onclick=()=>{
- if(!photoImage)return;
- const s=720,src=document.createElement("canvas"),sc=src.getContext("2d",{willReadFrequently:true});
- src.width=s;src.height=s;sc.fillStyle="#fff";sc.fillRect(0,0,s,s);
- const scale=Math.min(s/photoImage.width,s/photoImage.height),w=photoImage.width*scale,h=photoImage.height*scale;
- sc.drawImage(photoImage,(s-w)/2,(s-h)/2,w,h);
- const pixels=sc.getImageData(0,0,s,s),d=pixels.data,gray=new Uint8Array(s*s);
- for(let i=0;i<gray.length;i++){const p=i*4;gray[i]=.299*d[p]+.587*d[p+1]+.114*d[p+2]}
- const smooth=Number($("#denoise").value);
- if(smooth>0){const tmp=new Uint8Array(gray);for(let y=1;y<s-1;y++)for(let x=1;x<s-1;x++){const i=y*s+x;let sum=0,n=0;for(let dy=-smooth;dy<=smooth;dy++)for(let dx=-smooth;dx<=smooth;dx++){sum+=tmp[i+dy*s+dx];n++}gray[i]=sum/n}}
- const threshold=Number($("#threshold").value),out=sc.createImageData(s,s),width=Number($("#lineWidth").value);
- for(let y=1;y<s-1;y++)for(let x=1;x<s-1;x++){
-  const i=y*s+x,gx=-gray[i-s-1]+gray[i-s+1]-2*gray[i-1]+2*gray[i+1]-gray[i+s-1]+gray[i+s+1];
-  const gy=-gray[i-s-1]-2*gray[i-s]-gray[i-s+1]+gray[i+s-1]+2*gray[i+s]+gray[i+s+1];
-  const edge=Math.sqrt(gx*gx+gy*gy),v=edge>threshold*4?0:255;
-  const p=i*4;out.data[p]=out.data[p+1]=out.data[p+2]=v;out.data[p+3]=255;
- }
- sc.putImageData(out,0,0);
- if(width>1){sc.filter=`blur(${Math.max(0,(width-1)*.55)}px)`;const temp=document.createElement("canvas");temp.width=s;temp.height=s;temp.getContext("2d").drawImage(src,0,0);sc.filter="none";sc.clearRect(0,0,s,s);sc.drawImage(temp,0,0)}
- currentDrawing={name:"写真から作った線画",svg:null};history=[];$("#drawingTitle").textContent=currentDrawing.name;$("#workspace").classList.add("show");
- requestAnimationFrame(()=>{setupCanvas();lineCanvas.width=canvas.width;lineCanvas.height=canvas.height;lineCtx.fillStyle="#fff";lineCtx.fillRect(0,0,lineCanvas.width,lineCanvas.height);lineCtx.drawImage(src,0,0,lineCanvas.width,lineCanvas.height);redrawBase();$("#workspace").scrollIntoView({behavior:"smooth",block:"start"})});
-};
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stopToolSound()});
-</script>
-</body>
-</html>
+
+data class QuizQuestion(
+    val id: String,
+    val category: LocalizedText,
+    val prompt: LocalizedText,
+    val options: List<LocalizedText>,
+    val correctIndex: Int,
+    val explanation: LocalizedText
+)
+
+object QuestionRepository {
+    val questions: List<QuizQuestion> = listOf(
+        QuizQuestion(
+            id = "q1",
+            category = LocalizedText("Temperature Control", "温度管理", "Control de Temperatura"),
+            prompt = LocalizedText(
+                "What is the minimum internal cooking temperature for poultry and stuffed meats?",
+                "鶏肉や詰め物をした肉の最低内部加熱温度は何度ですか？",
+                "¿Cuál es la temperatura interna mínima de cocción para aves y carnes rellenas?"
+            ),
+            options = listOf(
+                LocalizedText("145°F (63°C)", "145°F（63℃）", "145°F (63°C)"),
+                LocalizedText("155°F (68°C)", "155°F（68℃）", "155°F (68°C)"),
+                LocalizedText("165°F (74°C)", "165°F（74℃）", "165°F (74°C)"),
+                LocalizedText("135°F (57°C)", "135°F（57℃）", "135°F (57°C)")
+            ),
+            correctIndex = 2,
+            explanation = LocalizedText(
+                "Poultry, stuffed meats, and reheated TCS foods must reach 165°F (74°C) for 15 seconds.",
+                "鶏肉・詰め物・再加熱する食材は、165°F（74℃）以上で15秒以上加熱する必要があります。",
+                "Las aves, carnes rellenas y alimentos recalentados deben alcanzar 165°F (74°C) por 15 segundos."
+            )
+        ),
+        QuizQuestion(
+            id = "q2",
+            category = LocalizedText("Personal Hygiene", "個人衛生・手洗い", "Higiene Personal"),
+            prompt = LocalizedText(
+                "What is the minimum total time required for a proper handwashing process?",
+                "適切な手洗い工程に必要な最低合計時間はどれくらいですか？",
+                "¿Cuál es el tiempo total mínimo para lavarse las manos correctamente?"
+            ),
+            options = listOf(
+                LocalizedText("10 seconds", "10秒", "10 segundos"),
+                LocalizedText("20 seconds (10–15s scrub)", "20秒（こすり洗い10〜15秒）", "20 segundos (10–15s frotando)"),
+                LocalizedText("5 seconds", "5秒", "5 segundos"),
+                LocalizedText("45 seconds", "45秒", "45 segundos")
+            ),
+            correctIndex = 1,
+            explanation = LocalizedText(
+                "Scrub hands and arms for at least 10–15 seconds, making the full wash process about 20 seconds.",
+                "石けんで10〜15秒こすり洗いし、すすぎ・乾燥を含め約20秒かけて丁寧に洗います。",
+                "Frote manos y brazos durante al menos 10–15 segundos, completando unos 20 segundos en total."
+            )
+        ),
+        QuizQuestion(
+            id = "q3",
+            category = LocalizedText("Cross-Contamination", "交差汚染・冷蔵保管", "Contaminación Cruzada"),
+            prompt = LocalizedText(
+                "In a walk-in cooler, which item must be stored on the BOTTOM shelf?",
+                "冷蔵庫（ウォークインクーラー）で、一番下の棚に保管すべきものはどれですか？",
+                "En el refrigerador, ¿qué alimento debe guardarse en el estante INFERIOR?"
+            ),
+            options = listOf(
+                LocalizedText("Ready-to-eat salads", "そのまま食べるサラダ", "Ensaladas listas para comer"),
+                LocalizedText("Whole beef cuts", "牛肉の塊", "Cortes enteros de res"),
+                LocalizedText("Raw poultry", "生の鶏肉", "Pollo crudo"),
+                LocalizedText("Dairy & eggs", "乳製品・卵", "Lácteos y huevos")
+            ),
+            correctIndex = 2,
+            explanation = LocalizedText(
+                "Store items by minimum cooking temperature from top to bottom; raw poultry (165°F) goes lowest.",
+                "加熱温度が高い（菌を死滅させる温度が高い）食材ほど下の棚に置き、生鶏肉は最下段にします。",
+                "Ordene de arriba hacia abajo según la temperatura de cocción; el pollo crudo (165°F) va abajo."
+            )
+        ),
+        QuizQuestion(
+            id = "q4",
+            category = LocalizedText("Allergens", "アレルゲン管理", "Alérgenos"),
+            prompt = LocalizedText(
+                "Which of the following is one of the FDA Major Food Allergens?",
+                "次のうち、米国FDAが定める主要食品アレルゲンに含まれるものはどれですか？",
+                "¿Cuál de los siguientes es uno de los principales alérgenos alimentarios según la FDA?"
+            ),
+            options = listOf(
+                LocalizedText("Sesame", "ごま（Sesame）", "Ajonjolí / Sésamo"),
+                LocalizedText("Rice", "白米", "Arroz"),
+                LocalizedText("Banana", "バナナ", "Plátano"),
+                LocalizedText("Carrot", "にんじん", "Zanahoria")
+            ),
+            correctIndex = 0,
+            explanation = LocalizedText(
+                "Sesame is recognized as a major food allergen in the US alongside milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, and soybeans.",
+                "米国ではごま（Sesame）も主要9大アレルゲンに含まれます（乳・卵・魚・甲殻類・木の実・ピーナッツ・小麦・大豆・ごま）。",
+                "El sésamo es uno de los 9 alérgenos principales en EE. UU., junto con leche, huevo, pescado, mariscos, nueces, cacahuate, trigo y soya."
+            )
+        )
+    )
+
+    fun formatTemp(fahrenheit: Int, useCelsius: Boolean): String {
+        return if (!useCelsius) {
+            "$fahrenheit°F"
+        } else {
+            val c = Math.round((fahrenheit - 32) * 5.0 / 9.0).toInt()
+            "$c℃"
+        }
+    }
+}
+
+--- FILE: app/src/main/java/com/safebite/prep/util/ShareQrHelper.kt ---
+package com.safebite.prep.util
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
+import androidx.core.content.FileProvider
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
+import java.io.File
+import java.io.FileOutputStream
+
+object ShareQrHelper {
+    // 公開前は開発用URLとして明示表示
+    const val DEV_STORE_URL = "https://play.google.com/store/apps/details?id=com.safebite.prep"
+
+    fun generateQrBitmap(content: String = DEV_STORE_URL, sizePx: Int = 512): Bitmap {
+        val bitMatrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, sizePx, sizePx)
+        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        for (x in 0 until sizePx) {
+            for (y in 0 until sizePx) {
+                bitmap.setPixel(x, y, if (bitMatrix[x, y]) Color.parseColor("#0F172A") else Color.WHITE)
+            }
+        }
+        return bitmap
+    }
+
+    fun shareText(context: Context, title: String, message: String) {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, title)
+            putExtra(Intent.EXTRA_TEXT, message)
+        }
+        val chooser = Intent.createChooser(sendIntent, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(chooser)
+    }
+
+    fun shareBitmapImage(context: Context, bitmap: Bitmap, fileName: String, shareText: String) {
+        val cacheDir = File(context.cacheDir, "shared_images").apply { mkdirs() }
+        val file = File(cacheDir, fileName)
+        FileOutputStream(file).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/png"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            putExtra(Intent.EXTRA_TEXT, shareText)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        val chooser = Intent.createChooser(intent, shareText).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(chooser)
+    }
+
+    fun createScoreCardBitmap(scorePercent: Int, rankTitle: String, appName: String): Bitmap {
+        val width = 800
+        val height = 450
+        val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        paint.color = Color.parseColor("#059669")
+        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
+
+        paint.color = Color.WHITE
+        canvas.drawRoundRect(40f, 40f, width - 40f, height - 40f, 32f, 32f, paint)
+
+        paint.color = Color.parseColor("#047857")
+        paint.textSize = 28f
+        paint.typeface = Typeface.DEFAULT_BOLD
+        canvas.drawText(appName, 80f, 110f, paint)
+
+        paint.color = Color.parseColor("#0F172A")
+        paint.textSize = 96f
+        canvas.drawText("$scorePercent%", 80f, 235f, paint)
+
+        paint.color = Color.parseColor("#059669")
+        paint.textSize = 36f
+        canvas.drawText(rankTitle, 80f, 305f, paint)
+
+        paint.color = Color.parseColor("#64748B")
+        paint.textSize = 22f
+        paint.typeface = Typeface.DEFAULT
+        canvas.drawText("Food Safety & Handler Practice Test", 80f, 365f, paint)
+
+        return bmp
+    }
+}
+
+--- FILE: app/src/main/java/com/safebite/prep/MainActivity.kt ---
+package com.safebite.prep
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
+import com.safebite.prep.data.QuestionRepository
+import com.safebite.prep.data.QuizQuestion
+import com.safebite.prep.data.UserPrefsManager
+import com.safebite.prep.data.UserPrefsState
+import com.safebite.prep.util.ShareQrHelper
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val prefsManager = UserPrefsManager(this)
+        setContent {
+            val prefs by prefsManager.stateFlow.collectAsState(initial = UserPrefsState())
+            val scheme = if (prefs.darkMode) {
+                darkColorScheme(primary = Color(0xFF10B981), secondary = Color(0xFF34D399))
+            } else {
+                lightColorScheme(primary = Color(0xFF059669), secondary = Color(0xFF047857))
+            }
+            MaterialTheme(colorScheme = scheme) {
+                SafeBiteRoot(prefs = prefs, prefsManager = prefsManager)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SafeBiteRoot(prefs: UserPrefsState, prefsManager: UserPrefsManager) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var tab by remember { mutableIntStateOf(0) }
+    var activeQuestions by remember { mutableStateOf<List<QuizQuestion>?>(null) }
+    var currentIndex by remember { mutableIntStateOf(0) }
+    var selectedOption by remember { mutableIntStateOf<Int?>(null) }
+    var sessionScore by remember { mutableIntStateOf(0) }
+    var showResult by remember { mutableStateOf(false) }
+
+    val accuracy = if (prefs.answeredCount == 0) 0 else (prefs.correctCount * 100) / prefs.answeredCount
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.app_subtitle), style = MaterialTheme.typography.labelSmall)
+                    }
+                },
+                actions = {
+                    listOf("en" to "EN", "ja" to "JA", "es" to "ES").forEach { (code, label) ->
+                        FilterChip(
+                            selected = prefs.languageCode == code,
+                            onClick = {
+                                scope.launch {
+                                    prefsManager.setLanguage(code)
+                                    AppCompatDelegate.setApplicationLocales(
+                                        LocaleListCompat.forLanguageTags(code)
+                                    )
+                                }
+                            },
+                            label = { Text(label) },
+                            modifier = Modifier.padding(end = 4.dp)
+                        )
+                    }
+                }
+            )
+        },
+        bottomBar = {
+            Column {
+                if (activeQuestions == null) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Box(
+                            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "${stringResource(R.string.ad_placeholder)} • ${BuildConfig.ADMOB_BANNER_ID.takeLast(10)}",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    }
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = tab == 0,
+                            onClick = { tab = 0 },
+                            icon = { Icon(Icons.Default.Home, contentDescription = null) },
+                            label = { Text(stringResource(R.string.nav_home)) }
+                        )
+                        NavigationBarItem(
+                            selected = tab == 1,
+                            onClick = { tab = 1 },
+                            icon = { Icon(Icons.Default.Thermostat, contentDescription = null) },
+                            label = { Text(stringResource(R.string.nav_guide)) }
+                        )
+                        NavigationBarItem(
+                            selected = tab == 2,
+                            onClick = { tab = 2 },
+                            icon = { Icon(Icons.Default.QrCode2, contentDescription = null) },
+                            label = { Text(stringResource(R.string.nav_share)) }
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
+            val qList = activeQuestions
+            if (qList != null && !showResult) {
+                val q = qList[currentIndex]
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        "${currentIndex + 1} / ${qList.size} • ${q.category.byLang(prefs.languageCode)}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(q.prompt.byLang(prefs.languageCode), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    q.options.forEachIndexed { idx, opt ->
+                        val isAnswered = selectedOption != null
+                        val containerColor = when {
+                            !isAnswered -> MaterialTheme.colorScheme.surface
+                            idx == q.correctIndex -> Color(0xFFD1FAE5)
+                            idx == selectedOption -> Color(0xFFFEE2E2)
+                            else -> MaterialTheme.colorScheme.surface
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                if (selectedOption == null) {
+                                    selectedOption = idx
+                                    val correct = idx == q.correctIndex
+                                    if (correct) sessionScore++
+                                    scope.launch { prefsManager.recordAnswer(q.id, correct) }
+                                }
+                            },
+                            colors = ButtonDefaults.outlinedButtonColors(containerColor = containerColor),
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+                        ) {
+                            Text(opt.byLang(prefs.languageCode), color = Color.Black, modifier = Modifier.weight(1f))
+                        }
+                    }
+                    if (selectedOption != null) {
+                        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                            Text(q.explanation.byLang(prefs.languageCode), modifier = Modifier.padding(12.dp))
+                        }
+                        Button(
+                            onClick = {
+                                if (currentIndex + 1 < qList.size) {
+                                    currentIndex++
+                                    selectedOption = null
+                                } else {
+                                    showResult = true
+                                    scope.launch { prefsManager.incrementSession() }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().height(50.dp)
+                        ) {
+                            val btnText = if (currentIndex + 1 < qList.size) {
+                                stringResource(R.string.next_question)
+                            } else {
+                                stringResource(R.string.finish_session)
+                            }
+                            Text(btnText)
+                        }
+                    }
+                }
+            } else if (qList != null && showResult) {
+                val pct = if (qList.isEmpty()) 0 else (sessionScore * 100) / qList.size
+                val rank = if (pct >= 80) "Food Safety Ready" else "Keep Practicing"
+                Column(
+                    modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Text("$pct%", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Text("$rank ($sessionScore / ${qList.size})", style = MaterialTheme.typography.titleLarge)
+                    Button(
+                        onClick = {
+                            val bmp = ShareQrHelper.createScoreCardBitmap(
+                                scorePercent = pct,
+                                rankTitle = rank,
+                                appName = context.getString(R.string.app_name)
+                            )
+                            ShareQrHelper.shareBitmapImage(
+                                context = context,
+                                bitmap = bmp,
+                                fileName = "safebite_score.png",
+                                shareText = "$rank ($pct%) - ${ShareQrHelper.DEV_STORE_URL}"
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth().height(50.dp)
+                    ) {
+                        Text(stringResource(R.string.share_score_image))
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            activeQuestions = null
+                            showResult = false
+                            selectedOption = null
+                            currentIndex = 0
+                            sessionScore = 0
+                        },
+                        modifier = Modifier.fillMaxWidth().height(48.dp)
+                    ) {
+                        Text(stringResource(R.string.nav_home))
+                    }
+                }
+            } else {
+                when (tab) {
+                    0 -> LazyColumn(
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        item {
+                            Card(modifier = Modifier.fillMaxWidth()) {
+                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(stringResource(R.string.readiness_label), style = MaterialTheme.typography.labelLarge)
+                                    Text("$accuracy%", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                    LinearProgressIndicator(
+                                        progress = { accuracy / 100f },
+                                        modifier = Modifier.fillMaxWidth().height(10.dp)
+                                    )
+                                }
+                            }
+                        }
+                        item {
+                            ModeCard(stringResource(R.string.mode_quick), stringResource(R.string.start_session)) {
+                                activeQuestions = QuestionRepository.questions.shuffled().take(3)
+                                currentIndex = 0; selectedOption = null; sessionScore = 0; showResult = false
+                            }
+                        }
+                        item {
+                            ModeCard(stringResource(R.string.mode_mock), stringResource(R.string.start_session)) {
+                                activeQuestions = QuestionRepository.questions.shuffled()
+                                currentIndex = 0; selectedOption = null; sessionScore = 0; showResult = false
+                            }
+                        }
+                        item {
+                            val weak = QuestionRepository.questions.filter { it.id in prefs.weakQuestionIds }
+                            ModeCard("${stringResource(R.string.mode_review)} (${weak.size})", stringResource(R.string.start_session)) {
+                                activeQuestions = if (weak.isNotEmpty()) weak else QuestionRepository.questions.take(2)
+                                currentIndex = 0; selectedOption = null; sessionScore = 0; showResult = false
+                            }
+                        }
+                    }
+                    1 -> Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(selected = !prefs.useCelsius, onClick = { scope.launch { prefsManager.setUseCelsius(false) } }, label = { Text("°F") })
+                            FilterChip(selected = prefs.useCelsius, onClick = { scope.launch { prefsManager.setUseCelsius(true) } }, label = { Text("℃") })
+                            Spacer(Modifier.weight(1f))
+                            FilterChip(selected = prefs.darkMode, onClick = { scope.launch { prefsManager.setDarkMode(!prefs.darkMode) } }, label = { Text("Dark") })
+                        }
+                        Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF3C7))) {
+                            Text(stringResource(R.string.temp_danger_zone), modifier = Modifier.padding(12.dp), color = Color(0xFF92400E), fontWeight = FontWeight.Bold)
+                        }
+                        Text(stringResource(R.string.temp_poultry))
+                        Text(stringResource(R.string.temp_ground))
+                        Text(stringResource(R.string.temp_fish_beef))
+                    }
+                    else -> {
+                        val qrBitmap = remember { ShareQrHelper.generateQrBitmap(ShareQrHelper.DEV_STORE_URL, 480) }
+                        Column(
+                            modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(stringResource(R.string.qr_dev_notice), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary)
+                            androidx.compose.foundation.Image(
+                                bitmap = qrBitmap.asImageBitmap(),
+                                contentDescription = "QR Code",
+                                modifier = Modifier.size(200.dp)
+                            )
+                            Button(
+                                onClick = {
+                                    ShareQrHelper.shareText(
+                                        context = context,
+                                        title = context.getString(R.string.app_name),
+                                        message = "${context.getString(R.string.app_subtitle)} - ${ShareQrHelper.DEV_STORE_URL}"
+                                    )
+                                },
+                                modifier = Modifier.fillMaxWidth().height(50.dp)
+                            ) {
+                                Text(stringResource(R.string.share_app_link))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModeCard(title: String, cta: String, onClick: () -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Button(onClick = onClick) { Text(cta) }
+        }
+    }
+}
+
+--- FILE: app/src/test/java/com/safebite/prep/QuizLogicTest.kt ---
+package com.safebite.prep
+
+import com.safebite.prep.data.QuestionRepository
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class QuizLogicTest {
+    @Test
+    fun repositoryContainsQuestionsAndValidOptions() {
+        assertTrue(QuestionRepository.questions.isNotEmpty())
+        QuestionRepository.questions.forEach { q ->
+            assertTrue(q.options.size >= 2)
+            assertTrue(q.correctIndex in q.options.indices)
+        }
+    }
+
+    @Test
+    fun temperatureConversionWorksProperly() {
+        assertEquals("165°F", QuestionRepository.formatTemp(165, useCelsius = false))
+        assertEquals("74℃", QuestionRepository.formatTemp(165, useCelsius = true))
+        assertEquals("63℃", QuestionRepository.formatTemp(145, useCelsius = true))
+    }
+}
+
+--- FILE: README.md ---
+# SafeBite Prep (miketyson558/safebite-prep)
+
+Food Safety & Handler practice app built with Kotlin and Jetpack Compose (Target SDK 35).
+
+## Build & Artifacts (GitHub Actions)
+Push to `main` or `develop` triggers `.github/workflows/android-build.yml`:
+- Runs JUnit unit tests (`./gradlew testDebugUnitTest`)
+- Builds debug APK (`app/build/outputs/apk/debug/app-debug.apk`)
+- Builds release AAB (`app/build/outputs/bundle/release/app-release.aab`)
+
+## Release & Play Console Checklist for Publisher
+1. **Signing**: Sign the release AAB using a private keystore stored securely outside Git (never commit keystores or passwords).
+2. **AdMob Production IDs**: Replace Google test IDs in `app/build.gradle.kts` and `AndroidManifest.xml` with live AdMob App ID and Ad Unit IDs before release.
+3. **Store URL & QR**: Update `ShareQrHelper.DEV_STORE_URL` with the live Google Play listing URL after publishing.
+4. **Compliance & Data Safety**: Independent study app (not affiliated with ServSafe or FDA). Declare AdMob ad/network usage in Play Console Data Safety, publish a Privacy Policy URL, and complete Content Rating & Target Audience declarations.
